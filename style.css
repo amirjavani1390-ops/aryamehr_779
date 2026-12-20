@@ -616,3 +616,38 @@ nav.bottom-nav .nav-item[aria-current="page"] svg {
   color: #ff5100 !important;
   stroke: #ff5100 !important;
 }
+#contact-box .contact-grid,
+#contact-box .contact-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+#contact-box a.btn-orange,
+#contact-box a[href^="tel:"],
+#contact-box a[href*="t.me/"],
+#contact-box a[href*="eitaa.com/"],
+#contact-box a[href*="rubika.ir/"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ff5100 !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+/* مخفی کردن هر المان مزاحمِ غیر-دکمه که داخل #contact-box افتاده */
+#contact-box > svg,
+#contact-box > .nav-item,
+#contact-box > a:not(.btn-orange):not([href^="tel:"]):not([href*="t.me/"]):not([href*="eitaa.com/"]):not([href*="rubika.ir/"]) {
+  display: none !important;
+}

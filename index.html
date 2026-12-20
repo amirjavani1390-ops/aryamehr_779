@@ -11,73 +11,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=23" />
 <style id="fix-bottom-nav">
-  /* مخفی کردن هر نوار پایینی که بیرون از جای اصلیش افتاده باشد */
-  main .bottom-nav,
-  section .bottom-nav,
-  article .bottom-nav,
-  footer .bottom-nav,
-  .quick-call-card .bottom-nav {
-    display: none !important;
-  }
-
-  /* قفل نوار پایین واقعی */
-  body > nav.bottom-nav,
-  nav.bottom-nav {
-    position: fixed !important;
-    inset: auto 0 0 0 !important;
-    width: 100% !important;
-    height: 62px !important;
-    z-index: 99999 !important;
-    background: #ffffff !important;
-    border-top: 1px solid #e5e8f0 !important;
-    display: grid !important;
-    grid-template-columns: repeat(4, 1fr) !important;
-    align-items: center !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    transform: none !important;
-  }
-
-  nav.bottom-nav .nav-item {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 3px !important;
-    font-size: 11px !important;
-    line-height: 1.15 !important;
+  nav.bottom-nav .nav-item,
+  nav.bottom-nav .nav-item span,
+  nav.bottom-nav .nav-item svg {
     color: #4b5563 !important;
-    transition: color 0.2s ease;
+    stroke: #4b5563 !important;
   }
 
   nav.bottom-nav .nav-item.active,
   nav.bottom-nav .nav-item.active span,
-  nav.bottom-nav .nav-item.active svg {
+  nav.bottom-nav .nav-item.active svg,
+  nav.bottom-nav .nav-item[aria-current="page"],
+  nav.bottom-nav .nav-item[aria-current="page"] span,
+  nav.bottom-nav .nav-item[aria-current="page"] svg {
     color: #ff5100 !important;
     stroke: #ff5100 !important;
   }
-
-  nav.bottom-nav svg {
-    width: 22px !important;
-    height: 22px !important;
-    max-width: 22px !important;
-    max-height: 22px !important;
-    fill: none !important;
-    stroke: currentColor !important;
-    stroke-width: 1.8 !important;
-    stroke-linecap: round !important;
-    stroke-linejoin: round !important;
-    display: block !important;
-  }
-
-  main svg,
-  section svg,
-  article svg,
-  footer svg {
-    max-width: 28px !important;
-    max-height: 28px !important;
-  }
-</style>
 </style>
 </head>
 <body>
@@ -258,12 +207,12 @@
 </script>
 </body>
 </html>
- <div class="quick-btns">
-        <a href="tel:09361675277" class="btn-orange btn-wide">📞 تماس مستقیم</a>
-        <a href="https://rubika.ir/Nightmare__COD" target="_blank" rel="noopener class=btn-orange">روبیکا</a>
-        <a href="https://eitaa.com/989361675277" target="_blank" rel="noopener" class="btn-orange btn-wide">💬 ایتا</a>
-        <a href="https://t.me/A_R_Y_A_M_E_H_R_909" target="_blank" rel="noopener" class="btn-orange btn-wide">✈️ تلگرام</a>
-      </div>
+  <div class="contact-grid">
+      <a href="tel:09361675277" class="btn-orange">تماس مستقیم</a>
+      <a href="https://eitaa.com/ID_SHOMA" target="_blank" rel="noopener" class="btn-orange">ایتا</a>
+      <a href="https://t.me/A_R_Y_A_M_E_H_R_909" target="_blank" rel="noopener" class="btn-orange">تلگرام</a>
+      <a href="https://rubika.ir/Nightmare__COD" target="_blank" rel="noopener" class="btn-orange">روبیکا</a>
+  </div>
     </section>
 
     <!-- بدنه اصلی -->
