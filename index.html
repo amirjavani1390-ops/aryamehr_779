@@ -107,18 +107,38 @@
     </a>
   </nav>
 
-  <script>
+ <script>
     (function () {
       var tocBtn = document.getElementById('tocBtn');
       var tocList = document.getElementById('tocList');
       var tocArrow = document.getElementById('tocArrow');
 
+      function setToc(open) {
+        if (!tocList) return;
+        tocList.classList.toggle('open', open);
+        if (tocArrow) {
+          tocArrow.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+      }
+
       if (tocBtn && tocList) {
         tocBtn.addEventListener('click', function () {
-          var isOpen = tocList.classList.toggle('open');
-          if (tocArrow) {
-            tocArrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
-          }
+          setToc(!tocList.classList.contains('open'));
+        });
+
+        tocList.querySelectorAll('a[href^="#"]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            var targetId = this.getAttribute('href').slice(1);
+            var targetEl = document.getElementById(targetId);
+            if (!targetEl) return;
+            e.preventDefault();
+            setToc(false);
+
+            var header = document.querySelector('.site-header');
+            var offset = (header ? header.offsetHeight : 64) + 18;
+            var y = targetEl.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+          });
         });
       }
     })();

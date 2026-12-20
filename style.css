@@ -531,3 +531,8 @@ a {
 .nav-item.active {
   color: var(--orange-2);
 }
+html,
+[id] {
+  scroll-behavior: smooth;
+  scroll-margin-top: 84px; /* دقیقاً به اندازه ارتفاع هدر چسبان */
+}
