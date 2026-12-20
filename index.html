@@ -45,6 +45,55 @@
     font-size: 18px !important;
     line-height: 1 !important;
   }
+  /* قفل نوار پایین */
+  .bottom-nav {
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    width: 100% !important;
+    height: 62px !important;
+    z-index: 99999 !important;
+    background: #ffffff !important;
+    border-top: 1px solid #e5e8f0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    align-items: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  .bottom-nav .nav-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    font-size: 11px !important;
+    line-height: 1.1 !important;
+    color: #4b5563 !important;
+  }
+  .bottom-nav .nav-item.active {
+    color: #ff5100 !important;
+  }
+  /* آیکون خطی ساده بدون پر شدن مشکی */
+  .bottom-nav svg {
+    width: 22px !important;
+    height: 22px !important;
+    max-width: 22px !important;
+    max-height: 22px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    display: block !important;
+  }
+  /* جلوگیری از بزرگ شدن هر SVG دیگر در صفحه */
+  main svg,
+  section svg,
+  article svg,
+  footer svg {
+    max-width: 28px !important;
+    max-height: 28px !important;
+  }
+</style>
 </style>
 </head>
 <body>
@@ -247,21 +296,34 @@
   </footer>
 
   <!-- نوار ناوبری ثابت پایین موبایل -->
-  <nav class="bottom-nav" aria-label="ناوبری پایین">
+ <nav class="bottom-nav" aria-label="ناوبری پایین">
   <a href="#contact-box" class="nav-item active">
-    <span class="nav-ico">📞</span>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </svg>
     <span>تماس</span>
   </a>
   <a href="#packages" class="nav-item">
-    <span class="nav-ico">📦</span>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+      <rect x="3" y="3" width="7" height="7"/>
+      <rect x="14" y="3" width="7" height="7"/>
+      <rect x="14" y="14" width="7" height="7"/>
+      <rect x="3" y="14" width="7" height="7"/>
+    </svg>
     <span>پکیج‌ها</span>
   </a>
   <a href="#process" class="nav-item">
-    <span class="nav-ico">⏱</span>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="12" cy="12" r="10"/>
+      <polyline points="12 6 12 12 16 14"/>
+    </svg>
     <span>مراحل کار</span>
   </a>
   <a href="#footer" class="nav-item">
-    <span class="nav-ico">👤</span>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+      <circle cx="12" cy="7" r="4"/>
+    </svg>
     <span>درباره ما</span>
   </a>
-</nav>
+</nav> 
