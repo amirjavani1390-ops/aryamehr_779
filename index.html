@@ -3,353 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>طراحی سایت آریامهر | طراحی وب اختصاصی، سریع و موبایل‌فرست</title>
+  <title>طراحی سایت آریامهر | ساخت سایت‌های سریع، موبایل‌محور و جذب مشتری</title>
+  <meta name="description" content="طراحی تخصصی سایت‌های معرفی خدمات، تبلیغاتی و فروشگاهی در آریامهر با تمرکز بر سرعت بالا، سئو پایه و اتصال مستقیم به تماس، واتساپ و تلگرام." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- نوار ناوبری -->
-  <header class="navbar">
-    <div class="container nav-content">
-      <a href="#" class="brand-logo">
-        <span class="logo-badge">A</span>
-        <span class="brand-text">طراحی سایت آریامهر</span>
-      </a>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="#services">خدمات</a>
-        <a href="#portfolio">نمونه‌کارها</a>
-        <a href="#process">مراحل کار</a>
-        <a href="#contact" class="nav-cta">مشاوره رایگان</a>
-      </nav>
+  <!-- نوار اعلان بالا -->
+  <div class="top-banner" id="topBanner">
+    <div class="banner-text">پکیج ویژه طراحی سایت معرفی خدمات و جذب مشتری سریع — تحویل روی دامنه .ir</div>
+    <button type="button" onclick="document.getElementById('topBanner').style.display='none'" aria-label="بستن">×</button>
+  </div>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
+  <!-- هدر -->
+  <header class="site-header">
+    <button class="icon-btn" type="button" aria-label="منو">☰</button>
+    <a href="#" class="logo">
+      طراحی سایت آریامهر<span class="logo-dot"></span>
+    </a>
+    <div class="header-actions">
+      <a href="#contact-box" class="icon-btn" aria-label="ثبت سفارش">🛒</a>
     </div>
   </header>
 
-  <!-- بخش معرفی اصلی -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-text">
-        <span class="pill-tag">طراحی اختصاصی • سرعت بالا • ریسپانسیو</span>
-        <h1>سایتی بسازید که <span class="highlight">مشتری جذب کند</span></h1>
-        <p>
-          طراحی سایت‌های معرفی خدمات و تبلیغاتی و فروشگاهی با تمرکز بر موبایل و سئو پایه در <strong>آریامهر</strong>.
-        </p>
-        <div class="hero-buttons">
-          <a href="#contact" class="btn btn-primary">ثبت سفارش</a>
-          <a href="#portfolio" class="btn btn-outline">نمونه‌کارها</a>
-        </div>
-      </div>
+  <main class="container">
+    <!-- مسیر صفحه -->
+    <div class="breadcrumb">خانه › خدمات › طراحی سایت آریامهر</div>
 
-      <div class="hero-mockup">
-        <div class="browser-card">
-          <div class="browser-header">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <span class="browser-url">aryamehr-web.ir</span>
-          </div>
-          <div class="browser-body">
-            <div class="stat-box">
-              <strong>+۹۸٪</strong>
-              <span>سرعت موبایل</span>
-            </div>
-            <div class="stat-box blue">
-              <strong>۱۰۰٪ اختصاصی</strong>
-              <span>طراحی برند شما</span>
-            </div>
-            <div class="mini-bar">
-              <span>پشتیبانی  </span>
-              <span class="check">✓</span>
-            </div>
-          </div>
-        </div>
+    <!-- تیتر اصلی -->
+    <h1 class="article-title">
+      طراحی سایت آریامهر؛ سایتی بسازید که واقعاً مشتری جذب کند
+    </h1>
+
+    <div class="meta-row">
+      <span>سرعت بالا در موبایل</span>
+      <span>•</span>
+      <span>سئو پایه</span>
+      <span>•</span>
+      <span>پشتیبانی مستقیم</span>
+    </div>
+
+    <!-- امتیاز و اشتراک‌گذاری -->
+    <div class="action-strip">
+      <div class="pill-box" aria-label="امتیاز">
+        ☆☆☆☆☆
+      </div>
+      <button class="pill-icon" type="button" title="اشتراک‌گذاری">⤴</button>
+      <button class="pill-icon" type="button" title="علاقه‌مندی">♡</button>
+      <button class="pill-icon" type="button" title="ذخیره">🔖</button>
+    </div>
+
+    <!-- تصویر کاور -->
+    <div class="hero-card">
+      <img src="cover.jpg" alt="طراحی سایت آریامهر" onerror="this.style.display='none'; this.parentElement.classList.add('hero-fallback'); this.parentElement.innerHTML='<div>طراحی سایت آریامهر<br><span>طراحی اختصاصی سایت‌های معرفی خدمات و فروشگاهی با تمرکز بر موبایل</span></div>';" />
+    </div>
+
+    <!-- فهرست مطالب بازشونده -->
+    <div class="toc-card">
+      <button class="toc-toggle" type="button" id="tocBtn">
+        <span>آنچه در این صفحه می‌بینید</span>
+        <span id="tocArrow">⌄</span>
+      </button>
+      <div class="toc-list" id="tocList">
+        <a href="#intro">چرا طراحی سایت آریامهر؟</a>
+        <a href="#packages">پکیج‌ها و تعرفه‌های طراحی سایت</a>
+        <a href="#process">مراحل اجرای پروژه تا تحویل نهایی</a>
+        <a href="#contact-box">راه‌های ارتباطی و تماس فوری</a>
       </div>
     </div>
-  </section>
 
-  <!-- بخش خدمات و پکیج‌ها (ورق‌خور در موبایل) -->
-  <section class="section bg-light" id="services">
-    <div class="container">
-      <div class="section-head">
-        <h2>خدمات و پکیج‌های <span class="highlight">آریامهر</span></h2>
-        <p>پلن‌های شفاف متناسب با نیاز و بودجه کسب‌وکار شما</p>
+    <!-- کارت معرفی آریامهر -->
+    <section class="business-card">
+      <div class="business-head">
+        <div class="business-thumb">آ</div>
+        <div>
+          <div class="business-title">طراحی سایت آریامهر</div>
+          <div class="business-sub">طراحی اختصاصی • سرعت بالا • ریسپانسیو</div>
+        </div>
+      </div>
+      <div class="business-actions">
+        <a href="tel:09361675277" class="btn-orange">📞 تماس بگیرید</a>
+        <a href="#packages" class="btn-ghost">مشاهده پکیج‌ها</a>
+      </div>
+    </section>
+
+    <!-- باکس تماس فوری -->
+    <section class="quick-call-card" id="contact-box">
+      <h3>ارتباط مستقیم و مشاوره فوری</h3>
+      <div class="quick-btns">
+        <a href="tel:09361675277" class="btn-orange btn-wide">📞 تماس مستقیم</a>
+        <a href="https://wa.me/989361675277" target="_blank" rel="noopener" class="btn-orange btn-wide">💬 واتساپ</a>
+        <a href="https://t.me/ARYAMEHR_909" target="_blank" rel="noopener" class="btn-orange btn-wide">✈️ تلگرام</a>
+      </div>
+    </section>
+
+    <!-- بدنه اصلی -->
+    <article class="article-body">
+      <h2 id="intro">چرا طراحی سایت آریامهر؟</h2>
+      <p>
+        امروزه بیشتر مشتریان شما قبل از تماس یا خرید، نام کسب‌وکار شما را با گوشی موبایل جستجو می‌کنند. در <strong>طراحی سایت آریامهر</strong> تمرکز اصلی روی ساخت سایت‌هایی است که روی موبایل فوق‌العاده سریع باز می‌شوند، ظاهر مرتب و حرفه‌ای دارند و کاربر را بدون سردرگمی به سمت تماس، واتساپ یا ثبت سفارش هدایت می‌کنند.
+      </p>
+
+      <h2 id="packages">پکیج‌ها و تعرفه‌های طراحی سایت</h2>
+      <div class="packages-grid">
+        <div class="pkg-card">
+          <span class="pkg-badge">اقتصادی و پرفروش</span>
+          <h3>پکیج معرفی خدمات و جذب مشتری</h3>
+          <p class="pkg-desc">
+            طراحی ریسپانسیو موبایل و دسکتاپ، اتصال مستقیم به تماس، واتساپ و تلگرام، تنظیم سئو پایه و راه‌اندازی روی دامنه <strong>.ir</strong> با گواهی امنیت SSL.
+          </p>
+          <div class="pkg-price">۱۰ تا ۱۵ میلیون تومان</div>
+          <a href="#contact-box" class="btn-orange btn-full">سفارش این پکیج</a>
+        </div>
+
+        <div class="pkg-card">
+          <span class="pkg-badge">فروشگاهی</span>
+          <h3>فروشگاه آنلاین حرفه‌ای</h3>
+          <p class="pkg-desc">
+            طراحی صفحه محصول، سبد خرید، مدیریت موجودی و سفارش‌ها، اتصال به درگاه پرداخت و نمایش استاندارد در موبایل.
+          </p>
+          <div class="pkg-price">۲۵ میلیون تومان به بالا</div>
+          <a href="#contact-box" class="btn-orange btn-full">مشاوره و سفارش فروشگاه</a>
+        </div>
       </div>
 
-      <div class="cards-grid">
-        <div class="card">
-          <div class="card-tag">اقتصادی</div>
-          <h3>معرفی خدمات</h3>
-          <p>حضور سریع و حرفه‌ای در اینترنت برای کسب‌وکارها.</p>
-          <ul class="feature-list">
-            <li>سازگار با موبایل و لپ‌تاپ</li>
-            <li>اتصال مستقیم به پیام رسان ها</li>
-          </ul>
-          <div class="price-box"><strong>10 تا 15 میلیون تومان</strong></div>
-          <a href="#contact" class="btn btn-outline full-btn">سفارش پکیج</a>
-        </div>
+      <h2 id="process">مراحل اجرای پروژه تا تحویل نهایی</h2>
+      <h3>۱. مشاوره و بررسی نیاز</h3>
+      <p>هدف کسب‌وکار، نوع سایت (معرفی خدمات یا فروشگاهی)، محتوا و بودجه مناسب شما بررسی و نهایی می‌شود.</p>
+      <h3>۲. طراحی، کدنویسی و اتصال راه‌های ارتباطی</h3>
+      <p>صفحه متناسب با هویت برند شما پیاده‌سازی می‌شود و فرم مشاوره، دکمه‌های تماس، واتساپ و تلگرام به اطلاعات واقعی شما متصل می‌گردد.</p>
+      <h3>۳. راه‌اندازی روی دامنه .ir و پشتیبانی</h3>
+      <p>سایت پس از تست نهایی در موبایل و دسکتاپ، روی دامنه اختصاصی و با امنیت HTTPS تحویل داده می‌شود.</p>
+    </article>
+  </main>
 
-        <div class="card featured">
-          <div class="card-tag dark">محبوب‌ترین</div>
-          <h3>طراحی حرفه‌ای + سئو</h3>
-          <p>ظاهر اختصاصی، سرعت بالا و بهینه برای گوگل.</p>
-          <ul class="feature-list">
-            <li>رنگ‌بندی و فونت اختصاصی</li>
-            <li>سئو پایه و فرم مشاوره</li>
-          </ul>
-          <div class="price-box"><strong>15 تا 25 میلیون تومان</strong></div>
-          <a href="#contact" class="btn btn-primary full-btn">مشاوره رایگان</a>
-        </div>
-     
+  <!-- فوتر -->
+  <footer class="site-footer" id="footer">
+    <div class="footer-title"><span>طراحی سایت آریامهر</span>؛ حضور حرفه‌ای و سریع در اینترنت</div>
+    <p class="footer-desc">
+      ارائه خدمات طراحی سایت‌های معرفی خدمات، تبلیغاتی و فروشگاهی با تمرکز بر سرعت بالا، سئو پایه و تبدیل بازدیدکننده به مشتری واقعی.
+    </p>
+    <div class="footer-links-title">لینک‌های مفید</div>
+    <div class="footer-links">
+      <a href="#intro">درباره آریامهر</a>
+      <a href="#">صفحه اصلی</a>
+      <a href="#packages">پکیج‌ها و قیمت‌ها</a>
+      <a href="#process">مراحل کار</a>
+      <a href="#contact-box">تماس فوری</a>
+      <a href="https://t.me/ARYAMEHR_909" target="_blank" rel="noopener">تلگرام</a>
+    </div>
+    <a href="tel:09361675277" class="btn-orange footer-cta">ثبت سفارش و مشاوره رایگان</a>
+  </footer>
+
+  <!-- نوار ناوبری ثابت پایین موبایل -->
+  <nav class="bottom-nav">
+    <a href="#contact-box" class="nav-item active">
+      <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>تماس</span>
+    </a>
+    <a href="#packages" class="nav-item">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>پکیج‌ها</span>
+    </a>
+    <a href="#process" class="nav-item">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>مراحل کار</span>
+    </a>
+    <a href="#footer" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>درباره ما</span>
+    </a>
+  </nav>
 
   <script>
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+    (function () {
+      var tocBtn = document.getElementById('tocBtn');
+      var tocList = document.getElementById('tocList');
+      var tocArrow = document.getElementById('tocArrow');
 
-    if (menuToggle && navLinks) {
-      menuToggle.addEventListener("click", () => {
-        navLinks.classList.toggle("active");
-      });
-
-      navLinks.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navLinks.classList.remove("active");
+      if (tocBtn && tocList) {
+        tocBtn.addEventListener('click', function () {
+          var isOpen = tocList.classList.toggle('open');
+          if (tocArrow) {
+            tocArrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+          }
         });
-      });
-    }
-
-    const orderForm = document.getElementById("orderForm");
-    if (orderForm) {
-      orderForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        alert("درخواست شما ثبت شد؛ به‌زودی با شما تماس می‌گیریم.");
-        orderForm.reset();
-      });
-    }
+      }
+    })();
   </script>
 </body>
-</html> 
-  <div class="card">
-          <div class="card-tag">فروشگاهی</div>
-          <h3>فروشگاه آنلاین</h3>
-          <p>فروش محصولات با سبد خرید و درگاه پرداخت.</p>
-          <ul class="feature-list">
-            <li>نمایش استاندارد در موبایل</li>
-            <li>درگاه پرداخت و ارسال</li>
-          </ul>
-          <div class="price-box"><strong> 25 میلیون تومان به بالا</strong></div>
-          <a href="#contact" class="btn btn-outline full-btn">سفارش فروشگاه</a>
-        </div>
-        <!-- فوتر -->
-  <footer class="footer">
-    <div class="container">
-      <p>© ۱۴۰۵ — تمامی حقوق برای <strong>طراحی سایت آریامهر</strong> محفوظ است.</p>
-    </div>
-  </footer>
-      </div>
-    </div>
-  </section>
-
-  <section class="section bg-light" id="services">
-    <div class="container">
-      <div class="section-head">
-        <h2> طراحی و قالب <span class="highlight"> سایت </span></h2>
-        <p> !طراحی بر اساس انتخاب قالب مد نظرتان </p>
-      </div>
-      <div class="services-templates-grid">
-      <article class="service-template-card">
-        <div class="service-template-img">
-          <img src="images/template-1.jpg" alt="قالب فروشگاهی" />
-        </div>
-        <div class="service-template-info">
-          <span class="badge">فروشگاهی</span>
-          <h3>قالب فروشگاه آنلاین</h3>
-          <p>صفحه محصول، سبد خرید و چیدمان سریع برای موبایل.</p>
-        </div>
-      </article>
-
-      <article class="service-template-card">
-        <div class="service-template-img">
-          <img src="images/template-2.jpg" alt="قالب معرفی و تبلیغاتی" />
-        </div>
-        <div class="service-template-info">
-          <span class="badge">تبلیغاتی</span>
-          <h3>قالب معرفی خدمات</h3>
-          <p>معرفی برند، تعرفه‌ها و لینک مستقیم تلگرام.</p>
-        </div>
-      </article>
-    </div>
-
-  <!-- بخش نمونه‌کارها (ورق‌خور در موبایل) -->
-  <section class="section" id="portfolio">
-    <div class="container">
-      <div class="section-head">
-        <h2>نمونه‌کارها و <span class="highlight">پروژه‌ها</span></h2>
-        <p>چند نمونه از ساختارهای طراحی‌شده در آریامهر</p>
-      </div>
-
-      <div class="portfolio-grid">
-        <div class="portfolio-card">
-          <div class="portfolio-thumb">
-            <div class="thumb-placeholder">سایت معرفی خدمات و صنعتی</div>
-          </div>
-          <div class="portfolio-info">
-            <span class="category">معرفی خدمات</span>
-            <h3>وب‌سایت معرفی و کاتالوگ</h3>
-            <p>معرفی خدمات، گالری و دریافت سریع سفارش.</p>
-          </div>
-        </div>
-
-        <div class="portfolio-card">
-          <div class="portfolio-thumb">
-            <div class="thumb-placeholder">فروشگاه لوازم آرایشی و عطر</div>
-          </div>
-          <div class="portfolio-info">
-            <span class="category">فروشگاهی</span>
-            <h3>فروشگاه آنلاین آرایشی</h3>
-            <p>اسلایدر موبایل، صفحه محصول و خرید سریع.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- بخش مراحل کار -->
-  <section class="section bg-light" id="process">
-    <div class="container">
-      <div class="section-head">
-        <h2>مراحل <span class="highlight">اجرای پروژه</span></h2>
-        <p>ساده، شفاف و مرحله‌به‌مرحله تا تحویل نهایی</p>
-      </div>
-
-      <div class="cards-grid">
-        <div class="card">
-          <div class="card-tag">مرحله ۱</div>
-          <h3>مشاوره و بررسی نیاز</h3>
-          <p>بررسی هدف، نوع سایت و بودجه مناسب شما.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-tag">مرحله ۲</div>
-          <h3>طراحی و پیاده‌سازی</h3>
-          <p>ساخت نسخه ریسپانسیو، سریع و منطبق با برند شما.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-tag">مرحله ۳</div>
-          <h3>تحویل و پشتیبانی</h3>
-          <p>تست نهایی در موبایل، انتشار و آموزش کار با سایت.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- بخش تماس و ثبت سفارش -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="contact-box">
-        <div class="contact-info">
-          <h2>شروع <span class="highlight">پروژه جدید</span></h2>
-          <p>برای دریافت مشاوره و برآورد دقیق هزینه، پیام بگذارید .</p>
-          <div class="direct-links">
-            <a href="tel:09361675277" class="btn btn-primary"> پیام بگذارید:09000000000</a>
-            <a href="https://t.me/A_R_Y_A_M_E_H_R_909" target="_blank" rel="noopener" class="btn btn-dark">پیام در تلگرام</a>
-       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;">
-    <a href="tel:09361675277" style="text-align:center;padding:10px;border:2px solid #222;border-radius:8px;text-decoration:none;color:#111;font-weight:700;">تماس</a>
-    <a id="amWa" href="https://wa.me/989361675277" target="_blank" rel="noopener" style="text-align:center;padding:10px;border:2px solid #222;border-radius:8px;text-decoration:none;color:#111;font-weight:700;">واتساپ</a>
-    <a id="amTg" href="https://t.me/A_R_Y_A_M_E_H_R_909" target="_blank" rel="noopener" style="text-align:center;padding:10px;border:2px solid #222;border-radius:8px;text-decoration:none;color:#111;font-weight:700;">تلگرام</a>
-  </div>
-</div>
-
-<script>
-(function () {
-  var form = document.getElementById('amForm');
-  var status = document.getElementById('amStatus');
-  var waLink = document.getElementById('amWa');
-  var tgLink = document.getElementById('amTg');
-  var tgUser = 'A_R_Y_A_M_E_H_R_909';
-  var waPhone = '989361675277';
-
-  function syncMessengers() {
-    var nameEl = document.getElementById('amName');
-    var phoneEl = document.getElementById('amPhone');
-    var pkgEl = document.getElementById('amPackage');
-    var msgEl = document.getElementById('amMsg');
-
-    var name = nameEl ? nameEl.value.trim() : '';
-    var phone = phoneEl ? phoneEl.value.trim() : '';
-    var pkg = pkgEl ? pkgEl.value : '';
-    var msg = msgEl ? msgEl.value.trim() : '';
-
-    var lines = [
-      'سلام، درخواست مشاوره دارم:',
-      'نام: ' + name,
-      'شماره: ' + phone,
-      'پکیج: ' + pkg,
-      'توضیح: ' + msg
-    ];
-    var encoded = encodeURIComponent(lines.join('\n'));
-
-    if (waLink) {
-      waLink.href = 'https://wa.me/' + waPhone + '?text=' + encoded;
-    }
-    if (tgLink) {
-      tgLink.href = 'https://t.me/' + tgUser + '?text=' + encoded;
-    }
-  }
-
-  ['amName', 'amPhone', 'amPackage', 'amMsg'].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    el.addEventListener('input', syncMessengers);
-    el.addEventListener('change', syncMessengers);
-  });
-
-  syncMessengers();
-
-  if (!form) return;
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (status) {
-      status.style.color = '#222';
-      status.textContent = 'در حال ارسال...';
-    }
-
-    fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form)
-    })
-      .then(function (res) { return res.json(); })
-      .then(function (data) {
-        if (data && data.success) {
-          if (status) {
-            status.style.color = '#157347';
-            status.textContent = 'درخواست شما با موفقیت ثبت شد.';
-          }
-          form.reset();
-          syncMessengers();
-        } else if (status) {
-          status.style.color = '#b02a37';
-          status.textContent = 'ارسال انجام نشد؛ کلید Web3Forms را بررسی کنید.';
-        }
-      })
-      .catch(function () {
-        if (status) {
-          status.style.color = '#b02a37';
-          status.textContent = 'خطای شبکه؛ از دکمه‌های واتساپ یا تلگرام استفاده کنید.';
-        }
-      });
-  });
-})();
-</script>
-      </div>
-    </div>
-  </section>
-  
+</html>
