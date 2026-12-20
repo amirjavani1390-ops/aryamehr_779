@@ -581,3 +581,25 @@ h2[id] {
 .guide-list li {
   margin-bottom: 6px;
 }
+.about-card {
+  scroll-margin-top: 84px;
+}
+
+.about-card h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #161922;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.about-card p {
+  font-size: 14px;
+  color: #2b303a;
+  margin-bottom: 10px;
+  text-align: justify;
+}
+
+.about-card p:last-child {
+  margin-bottom: 0;
+}
