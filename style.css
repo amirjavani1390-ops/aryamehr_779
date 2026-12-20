@@ -19,6 +19,8 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  scroll-padding-bottom: 92px;
 }
 
 body {
@@ -26,7 +28,7 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.85;
-  padding-bottom: 84px;
+  padding-bottom: 88px;
 }
 
 a {
@@ -34,7 +36,16 @@ a {
   color: inherit;
 }
 
-/* نوار اعلان بالایی */
+main [id],
+footer[id],
+section[id],
+article[id],
+h2[id] {
+  scroll-margin-top: 84px;
+  scroll-margin-bottom: 92px;
+}
+
+/* نوار اعلان بالا */
 .top-banner {
   background: linear-gradient(90deg, #4b57c7, #636fe0);
   color: #fff;
@@ -66,7 +77,7 @@ a {
   place-items: center;
 }
 
-/* هدر اصلی */
+/* هدر */
 .site-header {
   position: sticky;
   top: 0;
@@ -114,14 +125,12 @@ a {
   display: inline-block;
 }
 
-/* کانتینر اصلی */
 .container {
   max-width: 720px;
   margin: 0 auto;
   padding: 16px;
 }
 
-/* مسیر صفحه */
 .breadcrumb {
   font-size: 13px;
   color: var(--muted);
@@ -143,9 +152,9 @@ a {
   font-size: 13px;
   color: var(--muted);
   margin-bottom: 14px;
+  flex-wrap: wrap;
 }
 
-/* نوار امتیاز و اشتراک‌گذاری */
 .action-strip {
   display: flex;
   align-items: center;
@@ -159,9 +168,6 @@ a {
   background: #ebedf7;
   border-radius: 10px;
   padding: 6px 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
   color: #7c8499;
   font-size: 15px;
 }
@@ -177,14 +183,8 @@ a {
   color: #4f5bd5;
   cursor: pointer;
   font-size: 16px;
-  transition: 0.2s;
 }
 
-.pill-icon:hover {
-  background: #dfe3f5;
-}
-
-/* تصویر کاور */
 .hero-card {
   background: linear-gradient(135deg, #111827, #1e293b);
   border-radius: var(--radius);
@@ -221,7 +221,6 @@ a {
   border-radius: 14px;
   margin-bottom: 16px;
   overflow: hidden;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
 }
 
 .toc-toggle {
@@ -244,10 +243,10 @@ a {
   padding: 0 16px 14px;
   border-top: 1px solid var(--border);
 }
+
 .toc-list.open {
   display: block;
 }
-
 .toc-list a {
   display: block;
   padding: 8px 0;
@@ -260,8 +259,10 @@ a {
   border-bottom: none;
 }
 
-/* کارت معرفی آریامهر */
-.business-card {
+/* کارت معرفی و تماس */
+.business-card,
+.quick-call-card,
+.pkg-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -307,7 +308,6 @@ a {
   align-items: center;
 }
 
-/* دکمه‌های نارنجی مدرن */
 .btn-orange {
   background: linear-gradient(135deg, var(--orange-1), var(--orange-2));
   color: #fff;
@@ -323,17 +323,6 @@ a {
   gap: 8px;
   cursor: pointer;
   box-shadow: 0 8px 20px var(--orange-shadow);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
-}
-
-.btn-orange:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(255, 81, 0, 0.36);
-  filter: brightness(1.03);
-}
-
-.btn-orange:active {
-  transform: translateY(0);
 }
 
 .btn-wide {
@@ -351,20 +340,9 @@ a {
   color: #3d485c;
   padding: 10px 8px;
   border-radius: 12px;
-  transition: background 0.2s;
 }
 
-.btn-ghost:hover {
-  background: #f1f3f9;
-}
-
-/* کارت تماس فوری */
 .quick-call-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px 16px;
-  margin-bottom: 20px;
   text-align: center;
 }
 
@@ -382,7 +360,6 @@ a {
   flex-wrap: wrap;
 }
 
-/* متن اصلی */
 .article-body {
   font-size: 15px;
   color: #2b303a;
@@ -408,20 +385,11 @@ a {
   text-align: justify;
 }
 
-/* کارت پکیج‌ها */
 .packages-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
   margin: 14px 0 22px;
-}
-
-.pkg-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
 }
 
 .pkg-badge {
@@ -480,6 +448,7 @@ a {
   font-weight: 800;
   margin-bottom: 12px;
 }
+
 .footer-links {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -495,62 +464,7 @@ a {
   margin-top: 8px;
 }
 
-/* نوار ناوبری ثابت پایین موبایل */
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  right: 0;
-  left: 0;
-  z-index: 60;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 8px 6px;
-}
-
-.nav-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  font-size: 11px;
-  color: #4b5563;
-  font-weight: 500;
-}
-
-.nav-item svg {
-  width: 22px;
-  height: 22px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.8;
-}
-
-.nav-item.active {
-  color: var(--orange-2);
-}
-html,
-[id] {
-  scroll-behavior: smooth;
-  scroll-margin-top: 84px; /* دقیقاً به اندازه ارتفاع هدر چسبان */
-}
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 84px;
-  scroll-padding-bottom: 92px;
-}
-
-main [id],
-footer[id],
-section[id],
-article[id],
-h2[id] {
-  scroll-margin-top: 84px;
-  scroll-margin-bottom: 92px;
-}
-
+/* نوار ثابت پایین موبایل */
 .bottom-nav {
   position: fixed;
   bottom: 0;
@@ -580,7 +494,6 @@ h2[id] {
 .bottom-nav .nav-item.active {
   color: var(--orange-2);
 }
-
 .bottom-nav .nav-item svg,
 .bottom-nav .nav-item svg * {
   width: 22px;
