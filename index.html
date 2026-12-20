@@ -92,19 +92,199 @@ nav.bottom-nav .nav-item[aria-current="page"] {
   border-radius: 14px !important;
   opacity: 1 !important;
 }
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #f5f5f7;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  text-decoration: none;
+}
+
+.brand-title .dot {
+  color: #ff5100;
+  margin-right: 2px;
+}
+
+.icon-btn {
+  background: transparent;
+  border: 0;
+  font-size: 22px;
+  color: #111827;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.hero-card {
+  margin-top: 14px;
+  padding: 28px 20px;
+  border-radius: 22px;
+  background: #141c2b;
+  color: #ffffff;
+  text-align: center;
+}
+
+.hero-card h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.hero-card p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #e5e7eb;
+}
+
+.toc-card {
+  margin-top: 16px;
+  background: #ffffff;
+  border: 2px solid #111827;
+  border-radius: 18px;
+  padding: 14px 18px;
+}
+
+.toc-card summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toc-card summary::before {
+  content: "∨";
+  font-size: 16px;
+}
+
+.toc-card ul {
+  margin: 12px 0 0;
+  padding-right: 18px;
+}
+
+.brand-box {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.brand-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: #ff5100;
+  color: #ffffff;
+  font-size: 34px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-meta h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.brand-meta p {
+  margin: 0;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.brand-btns {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 14px;
+  background: #ff5100;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-link {
+  text-align: center;
+  color: #111827;
+  font-weight: 700;
+  text-decoration: none;
+}
   </style>
 </head>
-<body>
-  <div class="top-banner" id="topBanner">
-    <span>تحویل سریع و سفارشی‌سازی حرفه‌ای برای کسب‌وکارها</span>
-  </div>
 
-  <header class="site-header">
-    <a href="#intro" class="brand">طراحی سایت آریامهر<span>•</span></a>
-    <a href="#contact-box" class="header-cta">مشاوره فوری</a>
-  </header>
 
   <main class="container">
+<header class="top-bar">
+  <a href="#cart" class="icon-btn" aria-label="سبد خرید">🛒</a>
+  <a href="#intro" class="brand-title">طراحی سایت آریامهر<span class="dot">•</span></a>
+  <button type="button" class="icon-btn" id="menuBtn" aria-label="منو">☰</button>
+</header>
+
+<main class="container">
+  <section class="hero-card" id="intro">
+    <h1>طراحی سایت آریامهر</h1>
+    <p>طراحی اختصاصی سایت‌های معرفی خدمات و فروشگاهی با تمرکز بر موبایل</p>
+  </section>
+
+  <details class="toc-card">
+    <summary>آنچه در این صفحه می‌بینید</summary>
+    <ul>
+      <li><a href="#contact-box">ارتباط مستقیم و مشاوره فوری</a></li>
+      <li><a href="#guide-summary">چرا آریامهر؟</a></li>
+      <li><a href="#packages">پکیج‌ها و تعرفه‌ها</a></li>
+      <li><a href="#process">مراحل کار</a></li>
+      <li><a href="#about-us">درباره ما</a></li>
+    </ul>
+  </details>
+
+  <section class="brand-box">
+    <div class="brand-head">
+      <div class="brand-logo">آ</div>
+      <div class="brand-meta">
+        <h2>طراحی سایت آریامهر</h2>
+        <p>طراحی اختصاصی • سرعت بالا • ریسپانسیو</p>
+      </div>
+    </div>
+    <div class="brand-btns">
+      <a href="tel:09361675277" class="btn-call">تماس بگیرید</a>
+      <a href="#packages" class="btn-link">مشاهده پکیج‌ها</a>
+    </div>
+  </section>
     <section class="quick-call-card" id="contact-box">
       <h3>ارتباط مستقیم و مشاوره فوری</h3>
       <div class="contact-grid">
@@ -138,7 +318,7 @@ nav.bottom-nav .nav-item[aria-current="page"] {
           <span class="pkg-badge">اقتصادی و پرفروش</span>
           <h3>پکیج معرفی خدمات و جذب مشتری</h3>
           <p class="pkg-desc">طراحی ریسپانسیو موبایل و دسکتاپ، اتصال مستقیم به تماس و پیام‌رسان‌ها.</p>
-          <div class="pkg-price">از ۱.۵ میلیون تومان</div>
+          <div class="pkg-price">از 10 تا 20 میلیون تومان</div>
           <a href="#contact-box" class="btn-orange btn-full">مشاوره و سفارش</a>
         </div>
 
@@ -146,7 +326,7 @@ nav.bottom-nav .nav-item[aria-current="page"] {
           <span class="pkg-badge">سفارشی‌سازی کامل</span>
           <h3>پکیج اختصاصی و چندبخشی</h3>
           <p class="pkg-desc">تنظیم کامل رنگ سازمانی، بخش‌های بیشتر، سئو پایه و بهینه‌سازی سرعت.</p>
-          <div class="pkg-price">تا ۱۰ میلیون تومان</div>
+          <div class="pkg-price">  از 20 میلیون به بالا </div>
           <a href="#contact-box" class="btn-orange btn-full">درخواست استعلام</a>
         </div>
       </div>
