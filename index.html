@@ -9,9 +9,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20" />
+  <link rel="stylesheet" href="style.css?v=23" />
 <style id="fix-bottom-nav">
-  .bottom-nav {
+  /* مخفی کردن هر نوار پایینی که بیرون از جای اصلیش افتاده باشد */
+  main .bottom-nav,
+  section .bottom-nav,
+  article .bottom-nav,
+  footer .bottom-nav,
+  .quick-call-card .bottom-nav {
+    display: none !important;
+  }
+
+  /* قفل نوار پایین واقعی */
+  body > nav.bottom-nav,
+  nav.bottom-nav {
     position: fixed !important;
     inset: auto 0 0 0 !important;
     width: 100% !important;
@@ -26,56 +37,27 @@
     margin: 0 !important;
     transform: none !important;
   }
-  .bottom-nav .nav-item {
-    position: static !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 2px !important;
-    height: 100% !important;
-    font-size: 11px !important;
-    line-height: 1.1 !important;
-    color: #4b5563 !important;
-  }
-  .bottom-nav .nav-item.active {
-    color: #ff5100 !important;
-  }
-  .bottom-nav .nav-ico {
-    font-size: 18px !important;
-    line-height: 1 !important;
-  }
-  /* قفل نوار پایین */
-  .bottom-nav {
-    position: fixed !important;
-    inset: auto 0 0 0 !important;
-    width: 100% !important;
-    height: 62px !important;
-    z-index: 99999 !important;
-    background: #ffffff !important;
-    border-top: 1px solid #e5e8f0 !important;
-    display: grid !important;
-    grid-template-columns: repeat(4, 1fr) !important;
-    align-items: center !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    transform: none !important;
-  }
-  .bottom-nav .nav-item {
+
+  nav.bottom-nav .nav-item {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
     gap: 3px !important;
     font-size: 11px !important;
-    line-height: 1.1 !important;
+    line-height: 1.15 !important;
     color: #4b5563 !important;
+    transition: color 0.2s ease;
   }
-  .bottom-nav .nav-item.active {
+
+  nav.bottom-nav .nav-item.active,
+  nav.bottom-nav .nav-item.active span,
+  nav.bottom-nav .nav-item.active svg {
     color: #ff5100 !important;
+    stroke: #ff5100 !important;
   }
-  /* آیکون خطی ساده بدون پر شدن مشکی */
-  .bottom-nav svg {
+
+  nav.bottom-nav svg {
     width: 22px !important;
     height: 22px !important;
     max-width: 22px !important;
@@ -83,9 +65,11 @@
     fill: none !important;
     stroke: currentColor !important;
     stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
     display: block !important;
   }
-  /* جلوگیری از بزرگ شدن هر SVG دیگر در صفحه */
+
   main svg,
   section svg,
   article svg,
@@ -175,7 +159,45 @@
         <a href="#packages" class="btn-ghost">مشاهده پکیج‌ها</a>
       </div>
     </section>
+    <!-- توضیحات جامع معرفی خدمات (زیر کارت آریامهر) -->
+    <section class="business-card guide-card" id="guide-summary">
+      <h2>راهنمای جامع طراحی سایت تبلیغاتی و معرفی خدمات؛ چرا آریامهر؟</h2>
+      <p>
+        در بازار رقابتی امروز، بسیاری از کسب‌وکارها پیش از تماس گرفتن یا ثبت سفارش، نام برند و کیفیت خدمات شما را در گوشی موبایل بررسی می‌کنند. <strong>طراحی سایت آریامهر</strong> با تمرکز بر ساخت صفحات معرفی خدمات سریع، سبک و تبدیل‌محور، کمک می‌کند بدون هزینه‌های سنگین و زمان‌برِ سیستم‌های پیچیده، حضور آنلاین قابل اعتماد و حرفه‌ای داشته باشید.
+      </p>
+      <p>
+        برخلاف فروشگاه‌های آنلاین سنتی که نیازمند مدیریت انبار، سبد خرید و درگاه پرداخت هستند، سایت‌های تبلیغاتی و معرفی خدمات با یک هدف مشخص طراحی می‌شوند: <strong>معرفی شفاف تخصص، ایجاد اعتماد و هدایت مستقیم کاربر به تماس، واتساپ یا تلگرام</strong>.
+      </p>
 
+      <h3>۱. تفاوت سایت معرفی خدمات با فروشگاه آنلاین</h3>
+      <ul class="guide-list">
+        <li><strong>تمرکز بر اقناع و اعتماد:</strong> نمایش نمونه کارها، مزایای رقابتی، تعرفه‌ها و مراحل همکاری در یک مسیر خوانا.</li>
+        <li><strong>سرعت بارگذاری بالاتر:</strong> حذف ماژول‌های سنگین فروشگاهی باعث می‌شود صفحه روی اینترنت همراه هم سریع باز شود.</li>
+        <li><strong>کاهش هزینه و زمان تحویل:</strong> مناسب کسب‌وکارهایی که مشتری‌شان تلفنی، حضوری یا از طریق پیام‌رسان نهایی می‌شود.</li>
+        <li><strong>قابلیت توسعه در آینده:</strong> ساختار تمیز و ماژولار امکان افزودن بخش‌های جدید یا ارتقای برند را حفظ می‌کند.</li>
+      </ul>
+
+      <h3>۲. مناسب چه کسب‌وکارهایی است؟</h3>
+      <ul class="guide-list">
+        <li><strong>صنایع و کارگاه‌ها:</strong> تولیدکنندگان قطعات، خدمات فنی و مهندسی، تزریق پلاستیک و مجموعه‌هایی که استعلام قیمت و مشاوره می‌گیرند.</li>
+        <li><strong>خدمات تخصصی و کلینیک‌ها:</strong> دفاتر فنی، نصاب‌ها، مراکز آموزشی، مشاوران و تیم‌های خدماتی محلی.</li>
+        <li><strong>برندها و فریلنسرها:</strong> لینک معتبر و جمع‌وجور برای معرفی در شبکه‌های اجتماعی و تبلیغات.</li>
+      </ul>
+
+      <h3>۳. ویژگی‌های فنی در طراحی سایت آریامهر</h3>
+      <ul class="guide-list">
+        <li><strong>موبایل‌محور:</strong> چیدمان، فونت فارسی و دکمه‌های اقدام راحت برای کار با یک دست.</li>
+        <li><strong>ارتباط مستقیم:</strong> دکمه‌های تماس، واتساپ و تلگرام بدون فرم‌های طولانی.</li>
+        <li><strong>سئو پایه و ناوبری ثابت:</strong> هدینگ‌های استاندارد، متا تگ‌ها و دسترسی سریع به بخش‌ها.</li>
+      </ul>
+
+      <h3>۴. سوالات متداول</h3>
+      <ul class="guide-list">
+        <li><strong>آیا خرید آنلاین و درگاه دارد؟</strong> خیر؛ این پکیج برای معرفی خدمات و جذب مشتری مستقیم است.</li>
+        <li><strong>تحویل چقدر زمان می‌برد؟</strong> در نسخه آماده و شخصی‌سازی‌شده، پس از دریافت متن‌ها و اطلاعات تماس سریع تحویل می‌شود.</li>
+        <li><strong>امکان تغییر متن‌ها هست؟</strong> بله؛ ساختار کدنویسی به‌راحتی قابل ویرایش است.</li>
+      </ul>
+    </section>
     <!-- باکس تماس فوری -->
     <section class="quick-call-card" id="contact-box">
       <h3>ارتباط مستقیم و مشاوره فوری</h3>
@@ -196,6 +218,7 @@
       var tocBtn = document.getElementById('tocBtn');
       var tocList = document.getElementById('tocList');
       var tocArrow = document.getElementById('tocArrow');
+      var navItems = Array.prototype.slice.call(document.querySelectorAll('nav.bottom-nav .nav-item'));
 
       function setToc(open) {
         if (!tocList) return;
@@ -203,6 +226,12 @@
         if (tocArrow) {
           tocArrow.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
         }
+      }
+
+      function setActiveNav(hash) {
+        navItems.forEach(function (item) {
+          item.classList.toggle('active', item.getAttribute('href') === hash);
+        });
       }
 
       if (tocBtn && tocList) {
@@ -220,12 +249,45 @@
           e.preventDefault();
           setToc(false);
 
+          if (this.closest('nav.bottom-nav')) {
+            setActiveNav(href);
+          }
+
           var header = document.querySelector('.site-header');
           var offset = (header ? header.offsetHeight : 64) + 16;
           var y = targetEl.getBoundingClientRect().top + window.pageYOffset - offset;
           window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
         });
       });
+
+      var sections = [
+        { id: '#contact-box', el: document.getElementById('contact-box') },
+        { id: '#packages', el: document.getElementById('packages') },
+        { id: '#process', el: document.getElementById('process') },
+        { id: '#footer', el: document.getElementById('footer') }
+      ].filter(function (s) { return !!s.el; });
+
+      var ticking = false;
+      function updateActiveOnScroll() {
+        ticking = false;
+        var scrollPos = window.scrollY + window.innerHeight * 0.45;
+        var current = '#contact-box';
+
+        sections.forEach(function (sec) {
+          if (sec.el.offsetTop <= scrollPos) {
+            current = sec.id;
+          }
+        });
+
+        setActiveNav(current);
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateActiveOnScroll);
+          ticking = true;
+        }
+      }, { passive: true });
     })();
   </script>
 </body>
