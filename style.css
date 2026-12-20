@@ -503,3 +503,49 @@ h2[id] {
   stroke-width: 1.8;
   display: block;
 }
+/* قفل نهایی نوار پایین موبایل */
+.bottom-nav {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 9999 !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-top: 1px solid #e5e8f0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  padding: 8px 4px !important;
+  transform: none !important;
+}
+
+.bottom-nav .nav-item {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  color: #4b5563 !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+.bottom-nav .nav-item.active {
+  color: #ff5100 !important;
+}
+
+/* فقط خودِ تگ svg؛ هرگز svg * نزن */
+.bottom-nav svg {
+  width: 22px !important;
+  height: 22px !important;
+  max-width: 22px !important;
+  max-height: 22px !important;
+  flex: 0 0 22px !important;
+  display: block !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+}
