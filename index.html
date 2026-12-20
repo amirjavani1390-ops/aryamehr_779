@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=1" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
 
@@ -106,8 +106,7 @@
       <span>درباره ما</span>
     </a>
   </nav>
-
- <script>
+<script>
     (function () {
       var tocBtn = document.getElementById('tocBtn');
       var tocList = document.getElementById('tocList');
@@ -125,22 +124,23 @@
         tocBtn.addEventListener('click', function () {
           setToc(!tocList.classList.contains('open'));
         });
-
-        tocList.querySelectorAll('a[href^="#"]').forEach(function (link) {
-          link.addEventListener('click', function (e) {
-            var targetId = this.getAttribute('href').slice(1);
-            var targetEl = document.getElementById(targetId);
-            if (!targetEl) return;
-            e.preventDefault();
-            setToc(false);
-
-            var header = document.querySelector('.site-header');
-            var offset = (header ? header.offsetHeight : 64) + 18;
-            var y = targetEl.getBoundingClientRect().top + window.pageYOffset - offset;
-            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-          });
-        });
       }
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        var href = link.getAttribute('href');
+        if (!href || href === '#') return;
+        link.addEventListener('click', function (e) {
+          var targetEl = document.getElementById(href.slice(1));
+          if (!targetEl) return;
+          e.preventDefault();
+          setToc(false);
+
+          var header = document.querySelector('.site-header');
+          var offset = (header ? header.offsetHeight : 64) + 16;
+          var y = targetEl.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        });
+      });
     })();
   </script>
 </body>
