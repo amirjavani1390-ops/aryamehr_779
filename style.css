@@ -603,3 +603,16 @@ h2[id] {
 .about-card p:last-child {
   margin-bottom: 0;
 }
+nav.bottom-nav .nav-item,
+nav.bottom-nav .nav-item svg {
+  color: #4b5563 !important;
+  stroke: currentColor;
+}
+
+nav.bottom-nav .nav-item.active,
+nav.bottom-nav .nav-item.active svg,
+nav.bottom-nav .nav-item[aria-current="page"],
+nav.bottom-nav .nav-item[aria-current="page"] svg {
+  color: #ff5100 !important;
+  stroke: #ff5100 !important;
+}

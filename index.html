@@ -204,87 +204,64 @@
      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
   </nav>
 <script>
-    (function () {
-      var tocBtn = document.getElementById('tocBtn');
-      var tocList = document.getElementById('tocList');
-      var tocArrow = document.getElementById('tocArrow');
-      var navItems = Array.prototype.slice.call(document.querySelectorAll('nav.bottom-nav .nav-item'));
+(function () {
+  var nav = document.querySelector('nav.bottom-nav');
+  if (!nav) return;
 
-      function setToc(open) {
-        if (!tocList) return;
-        tocList.classList.toggle('open', open);
-        if (tocArrow) {
-          tocArrow.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
-        }
+  var items = Array.prototype.slice.call(nav.querySelectorAll('.nav-item'));
+  var targets = items
+    .map(function (item) {
+      var href = item.getAttribute('href') || '';
+      if (!href.startsWith('#')) return null;
+      var el = document.querySelector(href);
+      return el ? { href: href, item: item, el: el } : null;
+    })
+    .filter(Boolean);
+
+  function setActive(href) {
+    items.forEach(function (item) {
+      var isMatch = item.getAttribute('href') === href;
+      item.classList.toggle('active', isMatch);
+      item.setAttribute('aria-current', isMatch ? 'page' : 'false');
+    });
+  }
+
+  items.forEach(function (item) {
+    item.addEventListener('click', function () {
+      var href = item.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        setActive(href);
       }
+    });
+  });
 
-      function setActiveNav(hash) {
-        navItems.forEach(function (item) {
-          item.classList.toggle('active', item.getAttribute('href') === hash);
-        });
+  function onScroll() {
+    var scrollPos = window.scrollY + 140;
+    var current = targets[0] ? targets[0].href : null;
+
+    targets.forEach(function (t) {
+      if (t.el.offsetTop <= scrollPos) {
+        current = t.href;
       }
+    });
 
-      if (tocBtn && tocList) {
-        tocBtn.addEventListener('click', function () {
-          setToc(!tocList.classList.contains('open'));
-        });
-      }
+    if (current) setActive(current);
+  }
 
-      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-        var href = link.getAttribute('href');
-        if (!href || href === '#') return;
-        link.addEventListener('click', function (e) {
-          var targetEl = document.getElementById(href.slice(1));
-          if (!targetEl) return;
-          e.preventDefault();
-          setToc(false);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('hashchange', function () {
+    if (location.hash) setActive(location.hash);
+  });
 
-          if (this.closest('nav.bottom-nav')) {
-            setActiveNav(href);
-          }
-
-          var header = document.querySelector('.site-header');
-          var offset = (header ? header.offsetHeight : 64) + 16;
-          var y = targetEl.getBoundingClientRect().top + window.pageYOffset - offset;
-          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-        });
-      });
-
-      var sections = [
-        { id: '#contact-box', el: document.getElementById('contact-box') },
-        { id: '#packages', el: document.getElementById('packages') },
-        { id: '#process', el: document.getElementById('process') },
-        { id: '#about-us', el: document.getElementById('about-us') }
-      ].filter(function (s) { return !!s.el; });
-
-      var ticking = false;
-      function updateActiveOnScroll() {
-        ticking = false;
-        var scrollPos = window.scrollY + window.innerHeight * 0.45;
-        var current = '#contact-box';
-
-        sections.forEach(function (sec) {
-          if (sec.el.offsetTop <= scrollPos) {
-            current = sec.id;
-          }
-        });
-
-        setActiveNav(current);
-      }
-
-      window.addEventListener('scroll', function () {
-        if (!ticking) {
-          window.requestAnimationFrame(updateActiveOnScroll);
-          ticking = true;
-        }
-      }, { passive: true });
-    })();
-  </script>
+  setActive(location.hash || (targets[0] ? targets[0].href : ''));
+})();
+</script>
 </body>
 </html>
  <div class="quick-btns">
         <a href="tel:09361675277" class="btn-orange btn-wide">📞 تماس مستقیم</a>
-        <a href="https://wa.me/989361675277" target="_blank" rel="noopener" class="btn-orange btn-wide">💬 واتساپ</a>
+        <a href="https://rubika.ir/Nightmare__COD" target="_blank" rel="noopener class=btn-orange">روبیکا</a>
+        <a href="https://eitaa.com/989361675277" target="_blank" rel="noopener" class="btn-orange btn-wide">💬 ایتا</a>
         <a href="https://t.me/A_R_Y_A_M_E_H_R_909" target="_blank" rel="noopener" class="btn-orange btn-wide">✈️ تلگرام</a>
       </div>
     </section>
@@ -347,7 +324,7 @@
     </p>
     <div class="footer-links-title">لینک‌های مفید</div>
     <div class="footer-links">
-      <a href="#intro">چرا آریامهر</a>
+      <a href="#about-us">چرا آریامهر</a>
       <a href="#">صفحه اصلی</a>
       <a href="#packages">پکیج‌ها و قیمت‌ها</a>
       <a href="#process">مراحل کار</a>
