@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
   <title>طراحی سایت آریامهر | ساخت سایت‌های سریع، موبایل‌محور و جذب مشتری</title>
   <meta name="description" content="طراحی تخصصی سایت‌های معرفی خدمات، تبلیغاتی و فروشگاهی در آریامهر با تمرکز بر سرعت بالا، سئو پایه و اتصال مستقیم به تماس، واتساپ و تلگرام." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=1" />
 </head>
 <body>
 
@@ -93,7 +94,38 @@
     <!-- باکس تماس فوری -->
     <section class="quick-call-card" id="contact-box">
       <h3>ارتباط مستقیم و مشاوره فوری</h3>
-      <div class="quick-btns">
+     <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>پکیج‌ها</span>
+    </a>
+    <a href="#process" class="nav-item">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>مراحل کار</span>
+    </a>
+    <a href="#footer" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>درباره ما</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      var tocBtn = document.getElementById('tocBtn');
+      var tocList = document.getElementById('tocList');
+      var tocArrow = document.getElementById('tocArrow');
+
+      if (tocBtn && tocList) {
+        tocBtn.addEventListener('click', function () {
+          var isOpen = tocList.classList.toggle('open');
+          if (tocArrow) {
+            tocArrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+ <div class="quick-btns">
         <a href="tel:09361675277" class="btn-orange btn-wide">📞 تماس مستقیم</a>
         <a href="https://wa.me/989361675277" target="_blank" rel="noopener" class="btn-orange btn-wide">💬 واتساپ</a>
         <a href="https://t.me/ARYAMEHR_909" target="_blank" rel="noopener" class="btn-orange btn-wide">✈️ تلگرام</a>
@@ -165,34 +197,3 @@
       <span>تماس</span>
     </a>
     <a href="#packages" class="nav-item">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-      <span>پکیج‌ها</span>
-    </a>
-    <a href="#process" class="nav-item">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      <span>مراحل کار</span>
-    </a>
-    <a href="#footer" class="nav-item">
-      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span>درباره ما</span>
-    </a>
-  </nav>
-
-  <script>
-    (function () {
-      var tocBtn = document.getElementById('tocBtn');
-      var tocList = document.getElementById('tocList');
-      var tocArrow = document.getElementById('tocArrow');
-
-      if (tocBtn && tocList) {
-        tocBtn.addEventListener('click', function () {
-          var isOpen = tocList.classList.toggle('open');
-          if (tocArrow) {
-            tocArrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
-          }
-        });
-      }
-    })();
-  </script>
-</body>
-</html>
