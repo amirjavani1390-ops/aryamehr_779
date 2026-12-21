@@ -271,6 +271,42 @@ main.container {
   z-index: 9995;
 }
 
+.menu-backdrop[hidden] {
+  display: none !important;
+}
+
+aside.side-drawer {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  width: min(82vw, 320px) !important;
+  max-width: 320px !important;
+  height: 100dvh !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: -10px 0 30px rgba(15, 23, 42, 0.18);
+  padding: 20px 18px;
+  transform: translate3d(110%, 0, 0) !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: transform 0.25s ease, visibility 0.25s ease !important;
+  z-index: 10000 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+aside.side-drawer.is-open {
+  transform: translate3d(0, 0, 0) !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+
 .drawer-desc {
   margin: 0;
   font-size: 13px;
@@ -359,7 +395,7 @@ main.container {
   <a href="#cart" class="icon-btn" aria-label="... "></a>
   <a href="#intro" class="brand-title">طراحی سایت آریامهر<span class="dot">•</span></a>
   <button type="button" class="icon-btn" id="menuBtn" aria-label="منو">☰</button>
-</header>
+<ش>
 <div class="menu-backdrop" id="menuBackdrop" hidden></div>
 <aside class="side-drawer" id="sideDrawer" aria-label="منوی سایت" aria-hidden="true">
   <div class="drawer-head">
@@ -538,14 +574,16 @@ main.container {
   </nav>
 
   <script>
-(function () {})
-  function getItems() {
-    return Array.prototype.slice.call(document.querySelectorAll('nav.bottom-nav .nav-item'));
+(function () {
+  function getNavItems() {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('nav.bottom-nav .nav-item')
+    );
   }
 
-  function activate(href) {
+  function activateNav(href) {
     if (!href) return;
-    getItems().forEach(function (el) {
+    getNavItems().forEach(function (el) {
       var match = el.getAttribute('href') === href;
       el.classList.toggle('is-active', match);
       el.classList.toggle('active', match);
@@ -553,22 +591,60 @@ main.container {
 
       var color = match ? '#ff5100' : '#4b5563';
       el.style.setProperty('color', color, 'important');
+
       var span = el.querySelector('span');
-      if (span) span.style.setProperty('color', color, 'important');
+      if (span) {
+        span.style.setProperty('color', color, 'important');
+      }
+
       el.querySelectorAll('svg, svg *').forEach(function (node) {
         node.style.setProperty('stroke', color, 'important');
       });
     });
   }
 
-  document.addEventListener('click', function (e) {
-    var link = e.target.closest('nav.bottom-nav .nav-item');
-    if (!link) return;
-    var href = link.getAttribute('href');
-    if (!href || href.charAt(0) !== '#') return;
+  function setMenuState(open) {
+    var drawer = document.getElementById('sideDrawer');
+    var backdrop = document.getElementById('menuBackdrop');
+    if (!drawer || !backdrop) return;
 
-    activate(href);
-    window.__navLockUntil = Date.now() + 900;
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    backdrop.hidden = !open;
+  }
+
+  // حالت اولیه منو همیشه بسته باشد
+  setMenuState(false);
+
+  document.addEventListener('click', function (e) {
+    var navLink = e.target.closest('nav.bottom-nav .nav-item');
+    if (navLink) {
+      var href = navLink.getAttribute('href');
+      if (href && href.charAt(0) === '#') {
+        activateNav(href);
+        window.__navLockUntil = Date.now() + 900;
+      }
+    }
+
+    var drawer = document.getElementById('sideDrawer');
+    var backdrop = document.getElementById('menuBackdrop');
+
+    if (e.target.closest('#menuBtn')) {
+      e.preventDefault();
+      var isOpen = drawer && drawer.classList.contains('is-open');
+      setMenuState(!isOpen);
+      return;
+    }
+
+    if (e.target.closest('#menuClose') || e.target === backdrop) {
+      e.preventDefault();
+      setMenuState(false);
+      return;
+    }
+
+    if (drawer && drawer.classList.contains('is-open') && e.target.closest('#sideDrawer a')) {
+      setMenuState(false);
+    }
   }, true);
 
   window.addEventListener('scroll', function () {
@@ -577,10 +653,12 @@ main.container {
     var activeHref = null;
     var minDiff = Infinity;
 
-    getItems().forEach(function (el) {
+    getNavItems().forEach(function (el) {
       var href = el.getAttribute('href');
-      var target = href && href.charAt(0) === '#' ? document.querySelector(href) : null;
+      if (!href || href.charAt(0) !== '#') return;
+      var target = document.querySelector(href);
       if (!target) return;
+
       var top = target.getBoundingClientRect().top;
       var diff = Math.abs(top - 120);
       if (top <= 260 && diff < minDiff) {
@@ -589,73 +667,15 @@ main.container {
       }
     });
 
-    if (activeHref) activate(activeHref);
+    if (activeHref) activateNav(activeHref);
   }, { passive: true });
 
   window.addEventListener('hashchange', function () {
-    if (location.hash) activate(location.hash);
+    if (location.hash) activateNav(location.hash);
   });
-var btn = document.getElementById('menuBtn');
-  var drawer = document.getElementById('sideDrawer');
-  var backdrop = document.getElementById('menuBackdrop');
-  var closeBtn = document.getElementById('menuClose');
-  if (!btn || !drawer || !backdrop) return;
 
-  function openMenu() {
-    drawer.classList.add('is-open');
-    drawer.setAttribute('aria-hidden', 'false');
-    backdrop.hidden = false;
-  }
-
-  function closeMenu() {
-    drawer.classList.remove('is-open');
-    drawer.setAttribute('aria-hidden', 'true');
-    backdrop.hidden = true;
-  }
-
-  btn.addEventListener('click', openMenu);
-  backdrop.addEventListener('click', closeMenu);
-  if (closeBtn) closeBtn.addEventListener('click', closeMenu);
-
-  drawer.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', closeMenu);
-  });
-  drawer.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', closeMenu);
-  });
-  var btn = document.getElementById('menuBtn');
-  var drawer = document.getElementById('sideDrawer');
-  var backdrop = document.getElementById('menuBackdrop');
-  var closeBtn = document.getElementById('menuClose');
-
-  function openMenu() {
-    if (!drawer || !backdrop) return;
-    drawer.classList.add('is-open');
-    drawer.setAttribute('aria-hidden', 'false');
-    backdrop.hidden = false;
-  }
-
-  function closeMenu() {
-    if (!drawer || !backdrop) return;
-    drawer.classList.remove('is-open');
-    drawer.setAttribute('aria-hidden', 'true');
-    backdrop.hidden = true;
-  }
-
-  document.addEventListener('click', function (e) {
-    if (btn && e.target.closest('#menuBtn')) {
-      e.preventDefault();
-      openMenu();
-      return;
-    }
-    if (e.target === backdrop || e.target.closest('#menuClose')) {
-      closeMenu();
-      return;
-    }
-    if (drawer && drawer.classList.contains('is-open') && e.target.closest('#sideDrawer a')) {
-      closeMenu();
-    }
-  });
+  activateNav(location.hash || '#contact-box');
+})();
   </script>
 </body>
 </html>
