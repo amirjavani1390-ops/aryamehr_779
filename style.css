@@ -655,4 +655,105 @@ nav.bottom-nav .nav-item[aria-current="page"] svg {
 #contact-box > .nav-item,
 #contact-box > a:not(.btn-orange):not([href^="tel:"]):not([href*="t.me/"]):not([href*="eitaa.com/"]):not([href*="rubika.ir/"]) {
   display: none !important;
+
+  /* سربرگ هر بخش: تیتر راست، دکمه مشاهده چپ */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 18px 0 8px;
+  width: 100%;
 }
+
+.section-head h2,
+.section-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+}
+
+/* دکمه مشاهده با فلش در سمت چپ */
+.see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ff5100;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 81, 0, 0.08);
+  flex-shrink: 0;
+}
+
+.see-all span {
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.see-all:hover span {
+  transform: translateX(-3px);
+}
+
+/* کادر محو برای همه بخش‌ها */
+.fade-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+/* محو ملایم و واضح در پایین همه بخش‌ها */
+.fade-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60px;
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 255, 255, 0.75) 45%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* برای بخش پکیج که داخل کارت سفید است */
+.fade-box.pkg-fade .fade-overlay {
+  height: 90px;
+  background: linear-gradient(
+    to top,
+    rgba(245, 245, 247, 1) 30%,
+    rgba(245, 245, 247, 0.75) 65%,
+    rgba(245, 245, 247, 0) 100%
+  );
+}
+
+/* دکمه مشاهده همه پکیج‌ها */
+.see-all-wrap {
+  text-align: center;
+  margin: 6px 0 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.see-all-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: #ff5100;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(255, 81, 0, 0.25);
+}}

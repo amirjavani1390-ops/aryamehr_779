@@ -9,10 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=34" />
+  <link rel="stylesheet" href="style.css?v=35" />
   <style id="force-active-nav">
     body {
       padding-bottom: 88px !important;
+      background: #f5f5f7;
+      font-family: 'Vazirmatn', sans-serif;
     }
 
     main.container {
@@ -160,6 +162,7 @@
       gap: 12px;
       align-items: center;
     }
+
     .btn-call {
       display: flex;
       align-items: center;
@@ -177,6 +180,15 @@
       color: #111827;
       font-weight: 700;
       text-decoration: none;
+    }
+
+    /* استایل بخش ارتباط مستقیم */
+    #contact-box {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 22px;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
 
     #contact-box .contact-grid {
@@ -207,6 +219,15 @@
       display: none !important;
     }
 
+    /* کارت‌های متنی */
+    .business-card, .article-body {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 22px;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
     .about-card {
       scroll-margin-top: 84px;
       margin-top: 18px;
@@ -231,6 +252,138 @@
       margin-bottom: 0;
     }
 
+    /* --- استایل‌های جدید سربرگ بخش‌ها و دکمه مشاهده --- */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .section-head h2,
+    .section-head h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .see-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ff5100;
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: rgba(255, 81, 0, 0.1);
+      flex-shrink: 0;
+    }
+
+    .see-all span {
+      font-size: 16px;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .see-all:hover span {
+      transform: translateX(-3px);
+    }
+
+    /* --- استایل‌های جدید محو شدن (Fade) --- */
+    .fade-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .fade-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 55px;
+      background: linear-gradient(
+        to top,
+        rgba(255, 255, 255, 0.98) 10%,
+        rgba(255, 255, 255, 0.7) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* برای بخش پکیج که کارت‌ها روی پس‌زمینه سفید هستند */
+    .fade-box:not(.short) .fade-overlay {
+      height: 85px;
+      background: linear-gradient(
+        to top,
+        rgba(255, 255, 255, 1) 20%,
+        rgba(255, 255, 255, 0.85) 55%,
+        rgba(255, 255, 255, 0) 100%
+      );
+    }
+
+    .fade-box.short {
+      padding-bottom: 15px;
+    }
+
+    .fade-box.short .fade-overlay {
+      height: 45px;
+      background: linear-gradient(
+        to top,
+        rgba(255, 255, 255, 0.98) 15%,
+        rgba(255, 255, 255, 0.65) 55%,
+        rgba(255, 255, 255, 0) 100%
+      );
+    }
+
+    .see-all-wrap {
+      text-align: center;
+      margin: 8px 0 16px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .see-all-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 14px;
+      background: #ff5100;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(255, 81, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .see-all-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* اسکرول مخفی برای بخش پکیج */
+    .packages-scroll {
+      max-height: 290px;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 30px;
+    }
+
+    .packages-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* منوی کشویی و بقیه استایل‌ها */
     .menu-backdrop {
       position: fixed;
       inset: 0;
@@ -326,6 +479,7 @@
     nav.bottom-nav .nav-item {
       opacity: 1 !important;
     }
+
     nav.bottom-nav .nav-item.is-active,
     nav.bottom-nav .nav-item.active,
     nav.bottom-nav .nav-item[aria-current="page"] {
@@ -333,56 +487,89 @@
       border-radius: 14px !important;
       opacity: 1 !important;
     }
+
     .drawer-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-}
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
 
-.drawer-close {
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  background: rgba(255, 255, 255, 0.9);
-  color: #111827;
-  font-size: 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-}
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.9);
+      color: #111827;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
 
-.drawer-links {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 8px !important;
-}
+    .drawer-links {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px !important;
+    }
 
-.drawer-links a {
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-  padding: 11px 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  color: #111827;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-}
+    .drawer-links a {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      color: #111827;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
 
-.drawer-links a::after {
-  content: "‹";
-  color: #ff5100;
-  font-size: 18px;
-  line-height: 1;
-}
+    .drawer-links a::after {
+      content: "‹";
+      color: #ff5100;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* استایل گرید پکیج‌ها (در صورتی که در style.css نباشد) */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .pkg-card {
+      padding: 16px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .pkg-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 81, 0, 0.1);
+      color: #c2410c;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .pkg-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .pkg-desc { margin: 0 0 10px; font-size: 13px; color: #4b5563; line-height: 1.7; }
+    .pkg-price { font-size: 15px; font-weight: 800; color: #111827; margin-bottom: 12px; }
+    .btn-orange.btn-full {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; min-height: 44px; border-radius: 12px;
+      background: #ff5100; color: #ffffff; font-weight: 700; font-size: 14px; text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -404,17 +591,11 @@
     </p>
 
     <nav class="drawer-links">
-      <a href="#intro">شروع و معرفی</a>
-      <a href="#contact-box">ارتباط مستقیم و مشاوره</a>
-      <a href="#guide-summary">چرا آریامهر؟</a>
-      <a href="#packages">پکیج‌ها و تعرفه‌ها</a>
-      <a href="#process">مراحل کار</a>
-      <a href="#about-us">درباره ما</a>
-      <a href="#guide-summary">راهنمایی و چرا آریامهر؟</a>
-<a href="#contact-box">تماس مستقیم و مشاوره</a>
-<a href="#packages">پکیج‌ها و تعرفه‌ها</a>
-<a href="#process">مراحل کار</a>
-<a href="#about-us">درباره ما</a>
+      <a href="index.html">صفحه اصلی</a>
+      <a href="services.html">خدمات</a>
+      <a href="packages.html">پکیج‌ها و تعرفه‌ها</a>
+      <a href="process.html">مراحل کار</a>
+      <a href="contact.html">تماس و مشاوره</a>
     </nav>
 
     <div class="drawer-info-box">
@@ -454,74 +635,123 @@
       </div>
       <div class="brand-btns">
         <a href="tel:09361675277" class="btn-call">تماس بگیرید</a>
-        <a href="#packages" class="btn-link">مشاهده پکیج‌ها</a>
+        <a href="packages.html" class="btn-link">مشاهده پکیج‌ها</a>
       </div>
     </section>
 
+    <!-- 1. بخش ارتباط مستقیم -->
     <section class="quick-call-card" id="contact-box">
-      <h3>ارتباط مستقیم و مشاوره فوری</h3>
-      <div class="contact-grid">
-        <a href="tel:09361675277" class="btn-orange">تماس مستقیم</a>
-        <a href="https://eitaa.com/ID_SHOMA" target="_blank" rel="noopener" class="btn-orange">ایتا</a>
-        <a href="https://t.me/ARYAMEHR_909" target="_blank" rel="noopener" class="btn-orange">تلگرام</a>
-        <a href="https://rubika.ir/Nightmare_COD" target="_blank" rel="noopener" class="btn-orange">روبیکا</a>
+      <div class="section-head">
+        <h3>ارتباط مستقیم و مشاوره فوری</h3>
+        <a href="contact.html" class="see-all">مشاهده <span>›</span></a>
+      </div>
+      <div class="fade-box short">
+        <div class="contact-grid">
+          <a href="tel:09361675277" class="btn-orange">تماس مستقیم</a>
+          <a href="https://eitaa.com/ID_SHOMA" target="_blank" rel="noopener" class="btn-orange">ایتا</a>
+          <a href="https://t.me/ARYAMEHR_909" target="_blank" rel="noopener" class="btn-orange">تلگرام</a>
+          <a href="https://rubika.ir/Nightmare_COD" target="_blank" rel="noopener" class="btn-orange">روبیکا</a>
+        </div>
+        <div class="fade-overlay"></div>
       </div>
     </section>
 
+    <!-- 2. بخش راهنمای جامع -->
     <section class="business-card guide-card" id="guide-summary">
-      <h2>راهنمای جامع طراحی سایت تبلیغاتی و معرفی خدمات؛ چرا آریامهر؟</h2>
-      <p>
-        پیش از تماس گرفتن یا ثبت سفارش، نام برند و کیفیت خدمات شما را در گوشی موبایل بررسی می‌کنند. در طراحی سایت آریامهر تمرکز اصلی روی ساخت سایت‌هایی است که روی موبایل سریع باز می‌شوند و کاربر را مستقیم به سمت ارتباط هدایت می‌کنند.
-      </p>
-      <ul class="guide-list">
-        <li><strong>خرید و تحویل:</strong> این نسخه برای معرفی خدمات و جذب مشتری سریع طراحی شده است.</li>
-        <li><strong>سفارشی‌سازی:</strong> متن‌ها، رنگ برند، پکیج‌ها و راه‌های ارتباطی به‌راحتی قابل ویرایش هستند.</li>
-        <li><strong>دسترسی سریع:</strong> دکمه‌های تماس، ایتا، تلگرام و روبیکا در دسترس و واضح قرار می‌گیرند.</li>
-      </ul>
+      <div class="section-head">
+        <h2>راهنمای جامع طراحی سایت؛ چرا آریامهر؟</h2>
+        <a href="services.html" class="see-all">مشاهده <span>›</span></a>
+      </div>
+      <div class="fade-box short">
+        <p>
+          پیش از تماس گرفتن یا ثبت سفارش، نام برند و کیفیت خدمات شما را در گوشی موبایل بررسی می‌کنند. در طراحی سایت آریامهر تمرکز اصلی روی ساخت سایت‌هایی است که روی موبایل سریع باز می‌شوند و کاربر را مستقیم به سمت ارتباط هدایت می‌کنند.
+        </p>
+        <ul class="guide-list">
+          <li><strong>خرید و تحویل:</strong> این نسخه برای معرفی خدمات و جذب مشتری سریع طراحی شده است.</li>
+          <li><strong>سفارشی‌سازی:</strong> متن‌ها، رنگ برند، پکیج‌ها و راه‌های ارتباطی به‌راحتی قابل ویرایش هستند.</li>
+          <li><strong>دسترسی سریع:</strong> دکمه‌های تماس، ایتا، تلگرام و روبیکا در دسترس و واضح قرار می‌گیرند.</li>
+        </ul>
+        <div class="fade-overlay"></div>
+      </div>
     </section>
 
     <article class="article-body">
-      <h2 id="why-aryamehr">چرا طراحی سایت آریامهر؟</h2>
-      <p>
-        بیشتر مشتریان شما پیش از تماس، نام کسب‌وکار شما را در گوشی جستجو می‌کنند. ساختار صفحه طوری چیده شده که هم امکان تحویل سریع با قالب استاندارد وجود داشته باشد و هم با هویت برند شما هماهنگ شود.
-      </p>
-
-      <h2 id="packages">پکیج‌ها و تعرفه‌های طراحی سایت</h2>
-      <div class="packages-grid">
-        <div class="pkg-card">
-          <span class="pkg-badge">اقتصادی و پرفروش</span>
-          <h3>پکیج معرفی خدمات و جذب مشتری</h3>
-          <p class="pkg-desc">طراحی ریسپانسیو موبایل و دسکتاپ، اتصال مستقیم به تماس و پیام‌رسان‌ها.</p>
-          <div class="pkg-price">از 10 تا 20 میلیون تومان</div>
-          <a href="#contact-box" class="btn-orange btn-full">مشاوره و سفارش</a>
-        </div>
-
-        <div class="pkg-card">
-          <span class="pkg-badge">سفارشی‌سازی کامل</span>
-          <h3>پکیج اختصاصی و چندبخشی</h3>
-          <p class="pkg-desc">تنظیم کامل رنگ سازمانی، بخش‌های بیشتر، سئو پایه و بهینه‌سازی سرعت.</p>
-          <div class="pkg-price">از 20 میلیون به بالا</div>
-          <a href="#contact-box" class="btn-orange btn-full">ناموجود</a>
-        </div>
+      <!-- 3. بخش چرا آریامهر -->
+      <div class="section-head" style="margin-top: 4px;">
+        <h2 id="why-aryamehr">چرا طراحی سایت آریامهر؟</h2>
+        <a href="services.html" class="see-all">مشاهده <span>›</span></a>
+      </div>
+      <div class="fade-box short">
+        <p>
+          بیشتر مشتریان شما پیش از تماس، نام کسب‌وکار شما را در گوشی جستجو می‌کنند. ساختار صفحه طوری چیده شده که هم امکان تحویل سریع با قالب استاندارد وجود داشته باشد و هم با هویت برند شما هماهنگ شود.
+        </p>
+        <div class="fade-overlay"></div>
       </div>
 
-      <h2 id="process">مراحل اجرای پروژه تا تحویل نهایی</h2>
-      <h3>۱. مشاوره و بررسی نیاز</h3>
-      <p>هدف کسب‌وکار، نوع سایت، محتوا و بودجه مناسب شما بررسی و نهایی می‌شود.</p>
-      <h3>۲. طراحی، کدنویسی و اتصال راه‌های ارتباطی</h3>
-      <p>صفحه متناسب با هویت برند پیاده‌سازی و به اطلاعات واقعی شما متصل می‌گردد.</p>
-      <h3>۳. راه‌اندازی روی دامنه .ir و پشتیبانی</h3>
-      <p>سایت پس از تست نهایی در موبایل و دسکتاپ، روی دامنه اختصاصی و با امنیت HTTPS تحویل داده می‌شود.</p>
+      <!-- 4. بخش پکیج‌ها -->
+      <div class="section-head" style="margin-top: 22px;">
+        <h2 id="packages">پکیج‌ها و تعرفه‌های طراحی سایت</h2>
+        <a href="packages.html" class="see-all">مشاهده <span>›</span></a>
+      </div>
+
+      <div class="fade-box">
+        <div class="packages-scroll">
+          <div class="packages-grid">
+            <div class="pkg-card">
+              <span class="pkg-badge">اقتصادی و پرفروش</span>
+              <h3>پکیج معرفی خدمات و جذب مشتری</h3>
+              <p class="pkg-desc">طراحی ریسپانسیو موبایل و دسکتاپ، اتصال مستقیم به تماس و پیام‌رسان‌ها.</p>
+              <div class="pkg-price">از 10 تا 20 میلیون تومان</div>
+              <a href="contact.html" class="btn-orange btn-full">مشاوره و سفارش</a>
+            </div>
+            <div class="pkg-card">
+              <span class="pkg-badge">سفارشی‌سازی کامل</span>
+              <h3>پکیج اختصاصی و چندبخشی</h3>
+              <p class="pkg-desc">تنظیم کامل رنگ سازمانی، بخش‌های بیشتر، سئو پایه و بهینه‌سازی سرعت.</p>
+              <div class="pkg-price">از 20 میلیون به بالا</div>
+              <a href="contact.html" class="btn-orange btn-full">مشاوره و سفارش</a>
+            </div>
+          </div>
+        </div>
+        <div class="fade-overlay"></div>
+      </div>
+
+      <div class="see-all-wrap">
+        <a href="packages.html" class="see-all-btn">مشاهده همه پکیج‌ها ›</a>
+      </div>
+
+      <!-- 5. بخش مراحل کار -->
+      <div class="section-head" style="margin-top: 22px;">
+        <h2 id="process">مراحل اجرای پروژه تا تحویل نهایی</h2>
+        <a href="process.html" class="see-all">مشاهده <span>›</span></a>
+      </div>
+
+      <div class="fade-box short">
+        <h3>۱. مشاوره و بررسی نیاز</h3>
+        <p>هدف کسب‌وکار، نوع سایت، محتوا و بودجه مناسب شما بررسی و نهایی می‌شود.</p>
+        <h3>۲. طراحی، کدنویسی و اتصال راه‌های ارتباطی</h3>
+        <p>صفحه متناسب با هویت برند پیاده‌سازی و به اطلاعات واقعی شما متصل می‌گردد.</p>
+        <h3>۳. راه‌اندازی روی دامنه .ir و پشتیبانی</h3>
+        <p>سایت پس از تست نهایی در موبایل و دسکتاپ، روی دامنه اختصاصی و با امنیت HTTPS تحویل داده می‌شود.</p>
+        <div class="fade-overlay"></div>
+      </div>
     </article>
 
+    <!-- 6. بخش درباره ما -->
     <section class="business-card about-card" id="about-us">
-      <h2>درباره طراحی سایت آریامهر</h2>
-      <p>
-        <strong>طراحی سایت آریامهر</strong> با هدف ایجاد حضور آنلاین سریع، شفاف و قابل‌اعتماد برای کسب‌وکارهای خدماتی، کارگاه‌ها و برندهای نوپا شکل گرفته است؛ تمرکز اصلی ما ساخت صفحات معرفی خدمات سبک و موبایل‌محور است.
-      </p>
-      <p>
-        در این مجموعه، ساختار صفحه طوری آماده شده که هم امکان تحویل سریع با قالب استاندارد وجود داشته باشد و هم متن‌ها، رنگ برند، راه‌های ارتباطی و تنظیمات انتشار کاملاً با نیاز کسب‌وکار شما هماهنگ شوند.
-      </p>
+      <div class="section-head">
+        <h2>درباره طراحی سایت آریامهر</h2>
+        <a href="contact.html" class="see-all">مشاهده <span>›</span></a>
+      </div>
+      <div class="fade-box short">
+        <p>
+          <strong>طراحی سایت آریامهر</strong> با هدف ایجاد حضور آنلاین سریع، شفاف و قابل‌اعتماد برای کسب‌وکارهای خدماتی، کارگاه‌ها و برندهای نوپا شکل گرفته است؛ تمرکز اصلی ما ساخت صفحات معرفی خدمات سبک و موبایل‌محور است.
+        </p>
+        <p>
+          در این مجموعه، ساختار صفحه طوری آماده شده که هم امکان تحویل سریع با قالب استاندارد وجود داشته باشد و هم متن‌ها، رنگ برند، راه‌های ارتباطی و تنظیمات انتشار کاملاً با نیاز کسب‌وکار شما هماهنگ شوند.
+        </p>
+        <div class="fade-overlay"></div>
+      </div>
     </section>
   </main>
 
@@ -532,24 +762,24 @@
     </p>
     <div class="footer-links-title">لینک‌های مفید</div>
     <div class="footer-links">
-      <a href="#about-us">درباره آریامهر</a>
-      <a href="#intro">صفحه اصلی</a>
-      <a href="#packages">پکیج‌ها و قیمت‌ها</a>
-      <a href="#process">مراحل کار</a>
-      <a href="#contact-box">تماس فوری</a>
+      <a href="about.html">درباره آریامهر</a>
+      <a href="index.html">صفحه اصلی</a>
+      <a href="packages.html">پکیج‌ها و قیمت‌ها</a>
+      <a href="process.html">مراحل کار</a>
+      <a href="contact.html">تماس فوری</a>
       <a href="https://t.me/ARYAMEHR_909" target="_blank" rel="noopener">تلگرام</a>
     </div>
     <a href="tel:09361675277" class="btn-orange footer-cta">ثبت سفارش و مشاوره رایگان</a>
   </footer>
 
   <nav class="bottom-nav" aria-label="ناوبری پایین">
-    <a href="#contact-box" class="nav-item active is-active">
+    <a href="contact.html" class="nav-item active is-active">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"></path>
       </svg>
       <span>تماس</span>
     </a>
-    <a href="#packages" class="nav-item">
+    <a href="packages.html" class="nav-item">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
         <rect x="3" y="3" width="7" height="7"></rect>
         <rect x="14" y="3" width="7" height="7"></rect>
@@ -558,166 +788,49 @@
       </svg>
       <span>پکیج‌ها</span>
     </a>
-
-    <a href="#process" class="nav-item">
+    <a href="process.html" class="nav-item">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="12" r="10"></circle>
         <polyline points="12 6 12 12 16 14"></polyline>
       </svg>
       <span>مراحل کار</span>
     </a>
-
-    <a href="#about-us" class="nav-item">
+    <a href="contact.html" class="nav-item">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
         <circle cx="12" cy="7" r="4"></circle>
       </svg>
-      <span>درباره ما</span>
+      <span>تماس</span>
     </a>
   </nav>
 
   <script>
   (function () {
-    function getNavItems() {
-      return Array.prototype.slice.call(
-        document.querySelectorAll('nav.bottom-nav .nav-item')
-      );
-    }
-
-    function activateNav(href) {
-      if (!href) return;
-      getNavItems().forEach(function (el) {
-        var match = el.getAttribute('href') === href;
-        el.classList.toggle('is-active', match);
-        el.classList.toggle('active', match);
-        el.setAttribute('aria-current', match ? 'page' : 'false');
-
-        var color = match ? '#ff5100' : '#4b5563';
-        el.style.setProperty('color', color, 'important');
-
-        var span = el.querySelector('span');
-        if (span) {
-          span.style.setProperty('color', color, 'important');
-        }
-
-        el.querySelectorAll('svg, svg *').forEach(function (node) {
-          node.style.setProperty('stroke', color, 'important');
-        });
-      });
-    }
+    var drawer = document.getElementById('sideDrawer');
+    var backdrop = document.getElementById('menuBackdrop');
 
     function setMenuState(open) {
-      var drawer = document.getElementById('sideDrawer');
-      var backdrop = document.getElementById('menuBackdrop');
       if (!drawer) return;
-
       drawer.classList.toggle('is-open', open);
       drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-
-      if (open) {
-        drawer.style.setProperty('display', 'flex', 'important');
-        drawer.style.setProperty('visibility', 'visible', 'important');
-        drawer.style.setProperty('opacity', '1', 'important');
-        drawer.style.setProperty('pointer-events', 'auto', 'important');
-        drawer.style.setProperty('transform', 'translate3d(0, 0, 0)', 'important');
-
-        if (backdrop) {
-          backdrop.hidden = false;
-          backdrop.style.setProperty('display', 'block', 'important');
-          backdrop.style.setProperty('opacity', '1', 'important');
-          backdrop.style.setProperty('pointer-events', 'auto', 'important');
-        }
-      } else {
-        drawer.style.setProperty('display', 'none', 'important');
-        drawer.style.setProperty('visibility', 'hidden', 'important');
-        drawer.style.setProperty('opacity', '0', 'important');
-        drawer.style.setProperty('pointer-events', 'none', 'important');
-        drawer.style.setProperty('transform', 'translate3d(110%, 0, 0)', 'important');
-
-        if (backdrop) {
-          backdrop.hidden = true;
-          backdrop.style.setProperty('display', 'none', 'important');
-          backdrop.style.setProperty('opacity', '0', 'important');
-          backdrop.style.setProperty('pointer-events', 'none', 'important');
-        }
-      }
+      drawer.style.setProperty('display', open ? 'flex' : 'none', 'important');
+      if (backdrop) backdrop.hidden = !open;
     }
 
-    function initMenu() {
-      setMenuState(false);
-
-      document.addEventListener('click', function (e) {
-        var navLink = e.target.closest('nav.bottom-nav .nav-item');
-        if (navLink) {
-          var href = navLink.getAttribute('href');
-          if (href && href.charAt(0) === '#') {
-            activateNav(href);
-            window.__navLockUntil = Date.now() + 900;
-          }
-        }
-        var drawer = document.getElementById('sideDrawer');
-        var backdrop = document.getElementById('menuBackdrop');
-
-        if (e.target.closest('#menuBtn')) {
-          e.preventDefault();
-          e.stopPropagation();
-          var isOpen = drawer && drawer.classList.contains('is-open');
-          setMenuState(!isOpen);
-          return;
-        }
-
-       if (e.target.closest('#menuClose') || (backdrop && e.target === backdrop)) {
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('#menuBtn')) {
         e.preventDefault();
-        e.stopPropagation();
-        setMenuState(false);
+        setMenuState(!(drawer && drawer.classList.contains('is-open')));
         return;
       }
-
-      if (drawer && drawer.classList.contains('is-open') && e.target.closest('#sideDrawer a')) {
+      if (e.target.closest('#menuClose') || (backdrop && e.target === backdrop)) {
+        e.preventDefault();
         setMenuState(false);
-      }
-    }, true);
-      if (e.key === 'Escape') {
-        setMenuState(false);
-      }
-    ;
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMenu);
-  } else {
-    initMenu();
-  }
-
-  window.addEventListener('scroll', function () {
-    if (window.navLockUntil && Date.now() < window.navLockUntil) return;
-
-    var activeHref = null;
-    var minDiff = Infinity;
-
-    getNavItems().forEach(function (el) {
-      var href = el.getAttribute('href');
-      if (!href || href.charAt(0) !== '#') return;
-      var target = document.querySelector(href);
-      if (!target) return;
-
-      var top = target.getBoundingClientRect().top;
-      var diff = Math.abs(top - 120);
-      if (top <= 260 && diff < minDiff) {
-        minDiff = diff;
-        activeHref = href;
       }
     });
 
-    if (activeHref) activateNav(activeHref);
-  }, { passive: true });
-
-  window.addEventListener('hashchange', function () {
-    if (location.hash) activateNav(location.hash);
-  });
-
-  activateNav(location.hash || '#contact-box');
-})();
-</script>
+    setMenuState(false);
+  })();
+  </script>
 </body>
 </html>

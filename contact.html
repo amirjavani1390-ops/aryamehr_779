@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تماس و مشاوره رایگان | طراحی سایت آریامهر</title>
+  <meta name="description" content="تماس مستقیم با طراحی سایت آریامهر برای مشاوره رایگان و سفارش طراحی سایت موبایل‌محور." />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=34" />
+  <style>
+    .contact-form { margin-top: 16px; display: grid; gap: 10px; }
+    .contact-form input, .contact-form textarea, .contact-form select {
+      width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #e5e7eb;
+      font-family: inherit; font-size: 14px; background: #fff; box-sizing: border-box;
+    }
+    .contact-form button {
+      background: #ff5100; color: #fff; border: 0; padding: 12px;
+      border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header class="top-bar">
+  <a href="index.html" class="brand-title">طراحی سایت آریامهر<span class="dot">•</span></a>
+  <button type="button" class="icon-btn" id="menuBtn">☰</button>
+</header>
+
+<main class="container">
+  <section class="hero-card">
+    <h1>تماس و مشاوره رایگان</h1>
+    <p>برای سفارش یا مشاوره، از راه‌های زیر با ما در ارتباط باشید.</p>
+  </section>
+
+  <section class="quick-call-card">
+    <h3>ارتباط مستقیم و فوری</h3>
+    <div class="contact-grid">
+      <a href="tel:09361675277" class="btn-orange">تماس مستقیم</a>
+      <a href="https://eitaa.com/ID_SHOMA" target="_blank" class="btn-orange">ایتا</a>
+      <a href="https://t.me/ARYAMEHR_909" target="_blank" class="btn-orange">تلگرام</a>
+      <a href="https://rubika.ir/Nightmare_COD" target="_blank" class="btn-orange">روبیکا</a>
+    </div>
+  </section>
+
+  <section class="business-card">
+    <h2>فرم درخواست مشاوره</h2>
+    <p>اطلاعات زیر را پر کنید تا در سریع‌ترین زمان با شما تماس بگیریم.</p>
+    <form class="contact-form" action="https://formspree.io/f/XXXXXX" method="POST">
+      <input type="text" name="name" placeholder="نام و نام خانوادگی" required />
+      <input type="tel" name="phone" placeholder="شماره تماس" required />
+      <select name="type" required>
+        <option value="">نوع سایت موردنظر</option>
+        <option value="معرفی سریع (کدنویسی)">معرفی سریع (کدنویسی)</option>
+        <option value="چندصفحه‌ای با پنل (وردپرس)">چندصفحه‌ای با پنل (وردپرس)</option>
+        <option value="مشاوره می‌خواهم">نمی‌دانم، مشاوره می‌خواهم</option>
+      </select>
+      <textarea name="message" rows="3" placeholder="توضیح کوتاه نیاز شما"></textarea>
+      <button type="submit">ارسال درخواست</button>
+    </form>
+    <p style="font-size:12px;color:#6b7280;margin-top:8px;">
+      * برای فعال‌شدن فرم، کد Formspree را با کد خودتان جایگزین کنید یا مستقیم از دکمه‌های بالا تماس بگیرید.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a href="tel:09361675277" class="btn-orange footer-cta">تماس فوری</a>
+</footer>
+
+<script>
+(function () {
+  var drawer = document.getElementById('sideDrawer');
+  var backdrop = document.getElementById('menuBackdrop');
+  function setMenuState(open) {
+    if (!drawer) return;
+    drawer.classList.toggle('is-open', open);
+    drawer.style.setProperty('display', open ? 'flex' : 'none', 'important');
+    if (backdrop) backdrop.hidden = !open;
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#menuBtn')) setMenuState(!(drawer.classList.contains('is-open')));
+    if (e.target.closest('#menuClose') || (backdrop && e.target === backdrop)) setMenuState(false);
+  });
+  setMenuState(false);
+})();
+</script>
+</body>
+</html>
