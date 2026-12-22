@@ -757,3 +757,124 @@ nav.bottom-nav .nav-item[aria-current="page"] svg {
   text-decoration: none;
   box-shadow: 0 8px 18px rgba(255, 81, 0, 0.25);
 }}
+/* اسلایدر بنر بالای سایت */
+.hero-slider {
+  position: relative;
+  margin-top: 14px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #141c2b;
+  height: 210px;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  pointer-events: none;
+}
+
+.slide.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.slide h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.slide p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #e5e7eb;
+}
+
+.slide .slide-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: #ff5100;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* رنگ پس‌زمینه هر اسلاید */
+.slide-1 { background: linear-gradient(135deg, #141c2b 0%, #24324a 100%); }
+.slide-2 { background: linear-gradient(135deg, #3b1d0e 0%, #ff5100 100%); }
+.slide-3 { background: linear-gradient(135deg, #141c2b 0%, #0f766e 100%); }
+
+/* نقطه‌های زیر اسلایدر */
+.slider-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  z-index: 5;
+}
+
+.slider-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transition: background 0.3s ease;
+}
+
+.slider-dots span.active {
+  background: #ff5100;
+  width: 20px;
+  border-radius: 999px;
+}
+/* جلوگیری از انتخاب متن هنگام کشیدن اسلایدر */
+.hero-slider {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.hero-slider:active {
+  cursor: grabbing;
+}
+.packages-scroll {
+  max-height: 230px; /* کم شد تا حتماً اسکرول داخلی ایجاد شود */
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 30px;
+  scroll-behavior: smooth;
+  touch-action: pan-y;
+}
+
+.packages-scroll::-webkit-scrollbar {
+  display: none;
+}
+.packages-scroll {
+  max-height: 230px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.packages-scroll::-webkit-scrollbar {
+  display: none;
+}
