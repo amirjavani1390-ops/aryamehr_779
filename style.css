@@ -906,3 +906,161 @@ nav.bottom-nav .nav-item[aria-current="page"] svg {
   .hero-card {
     margin-top: 10px !important;
   }
+  /* ===== منوی کشویی یکسان در همه صفحات ===== */
+.menu-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(15, 23, 42, 0.35) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  backdrop-filter: blur(4px) !important;
+  z-index: 9995 !important;
+}
+
+.menu-backdrop[hidden] {
+  display: none !important;
+}
+
+aside.side-drawer {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  width: min(82vw, 320px) !important;
+  max-width: 320px !important;
+  height: 100dvh !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  backdrop-filter: blur(18px) !important;
+  box-shadow: -10px 0 30px rgba(15, 23, 42, 0.18) !important;
+  padding: 20px 18px !important;
+  transform: translate3d(110%, 0, 0) !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: transform 0.25s ease, visibility 0.25s ease !important;
+  z-index: 10000 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+
+aside.side-drawer.is-open {
+  transform: translate3d(0, 0, 0) !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.drawer-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+.drawer-close {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #111827 !important;
+  font-size: 18px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+}
+
+.drawer-desc {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.8 !important;
+  color: #374151 !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  padding: 11px 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+}
+
+.drawer-links {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.drawer-links a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 11px 14px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(15, 23, 42, 0.07) !important;
+  color: #111827 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+.drawer-links a::after {
+  content: "‹" !important;
+  color: #ff5100 !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+}
+
+.drawer-info-box {
+  margin-top: auto !important;
+  padding: 12px !important;
+  border-radius: 14px !important;
+  background: rgba(255, 81, 0, 0.08) !important;
+  border: 1px solid rgba(255, 81, 0, 0.18) !important;
+}
+
+.drawer-info-title {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: #c2410c !important;
+  margin-bottom: 6px !important;
+}
+
+.drawer-info-list {
+  margin: 0 !important;
+  padding-right: 16px !important;
+  font-size: 12px !important;
+  line-height: 1.8 !important;
+  color: #1f2937 !important;
+}
+/* دکمه بازگشت نارنجی در بالا سمت چپ صفحات داخلی */
+.back-home-btn {
+  position: fixed !important;
+  top: 76px !important; /* زیر هدر شیشه‌ای */
+  left: 14px !important; /* سمت چپ صفحه */
+  z-index: 9985 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 7px 12px !important;
+  border-radius: 12px !important;
+  background: #ff5100 !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+  box-shadow: 0 6px 16px rgba(255, 81, 0, 0.28) !important;
+  transition: transform 0.2s ease !important;
+}
+
+.back-home-btn:hover {
+  transform: translateX(3px) !important;
+}
+
+/* کمی فاصله بالای محتوا در صفحات داخلی تا زیر دکمه نرود */
+body.page-inner main.container {
+  padding-top: 124px !important;
+}
