@@ -1064,3 +1064,43 @@ aside.side-drawer.is-open {
 body.page-inner main.container {
   padding-top: 124px !important;
 }
+@media (max-width: 600px) {
+  /* دکمه بازگشت در موبایل زیر هدر و سمت چپ */
+  .back-home-btn {
+    position: fixed !important;
+    top: 74px !important;
+    left: 14px !important;
+    right: auto !important;
+    z-index: 9985 !important;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+  }
+
+  /* فاصله محتوای صفحه در موبایل تا زیر دکمه نرود */
+  body.page-inner main.container {
+    padding-top: 122px !important;
+  }
+}/* اصلاح نمایش بنر تیره در دسکتاپ */
+.hero-card {
+  display: block !important;
+  min-height: 170px !important;
+  padding: 26px 20px !important;
+  background: #141c2b !important;
+  color: #ffffff !important;
+  border-radius: 22px !important;
+  text-align: center !important;
+}
+
+.hero-card h1 {
+  color: #ffffff !important;
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  margin: 0 0 10px !important;
+}
+
+.hero-card p {
+  color: #e5e7eb !important;
+  font-size: 16px !important;
+  line-height: 1.8 !important;
+  margin: 0 !important;
+}
