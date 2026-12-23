@@ -1133,3 +1133,13 @@ body.page-inner main.container {
     padding-top: 136px !important;
   }
 }
+@media (max-width: 768px) {
+  .hero-card,
+  .hero-card h1,
+  .hero-card p {
+    color: #ffffff !important;
+  }
+  .hero-card p {
+    color: #e5e7eb !important;
+  }
+}
