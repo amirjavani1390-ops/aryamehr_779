@@ -1213,3 +1213,45 @@ body.page-inner main.container {
   pointer-events: auto !important;
   transform: translateX(-50%) translateY(0) !important;
 }
+/* نوار پایین شیشه‌ای یکسان در همه صفحات */
+nav.bottom-nav {
+  position: fixed !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: 10px !important;
+  width: auto !important;
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+  backdrop-filter: blur(16px) saturate(150%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14) !important;
+  z-index: 9999 !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  padding: 6px !important;
+  transform: none !important;
+}
+/* نوار پایین شیشه‌ای و تار دقیقاً مثل صفحه اصلی در همه صفحات */
+html body nav.bottom-nav {
+  position: fixed !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: 10px !important;
+  width: auto !important;
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14) !important;
+  z-index: 9999 !important;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  padding: 6px !important;
+  transform: none !important;
+}
+html body nav.bottom-nav {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+}
