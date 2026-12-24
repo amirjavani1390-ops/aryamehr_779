@@ -997,6 +997,24 @@
 </script>
 <script>
 (function () {
+  var btn = document.getElementById('backToTop');
+  if (!btn) return;
+
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 300) {
+      btn.classList.add('is-visible');
+    } else {
+      btn.classList.remove('is-visible');
+    }
+  }, { passive: true });
+
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+<script>
+(function () {
   var box = document.querySelector('.packages-scroll');
   if (!box) return;
 
@@ -1038,5 +1056,31 @@
   requestAnimationFrame(loop);
 })();
 </script>
+<button type="button" id="backToTop" class="back-to-top" aria-label="بازگشت به بالا">
+  ↑ بازگشت به بالا
+</button>
+
+<script>
+(function () {
+  var btn = document.getElementById('backToTop');
+  if (!btn) return;
+
+  function checkScroll() {
+    if (window.scrollY > 200) {
+      btn.classList.add('show');
+    } else {
+      btn.classList.remove('show');
+    }
+  }
+
+  window.addEventListener('scroll', checkScroll, { passive: true });
+  checkScroll();
+
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</button>
 </body>
 </html>
