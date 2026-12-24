@@ -101,23 +101,6 @@
   </a>
 </nav>
 
-<script>
-(function () {
-  var drawer = document.getElementById('sideDrawer');
-  var backdrop = document.getElementById('menuBackdrop');
-  function setMenuState(open) {
-    if (!drawer) return;
-    drawer.classList.toggle('is-open', open);
-    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-    drawer.style.setProperty('display', open ? 'flex' : 'none', 'important');
-    if (backdrop) backdrop.hidden = !open;
-  }
-  document.addEventListener('click', function (e) {
-    if (e.target.closest('#menuBtn')) setMenuState(!(drawer.classList.contains('is-open')));
-    if (e.target.closest('#menuClose') || (backdrop && e.target === backdrop)) setMenuState(false);
-  });
-  setMenuState(false);
-})();
 </script>
 <script src="common.js"></script>
 </body>

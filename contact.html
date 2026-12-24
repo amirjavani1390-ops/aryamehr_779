@@ -86,28 +86,6 @@
   <footer class="site-footer">
     <a href="tel:09361675277" class="btn-orange footer-cta">تماس فوری</a>
   </footer>
-  <script>
-  (function () {
-    var drawer = document.getElementById('sideDrawer');
-    var backdrop = document.getElementById('menuBackdrop');
-    function setMenuState(open) {
-      if (!drawer) return;
-      drawer.classList.toggle('is-open', open);
-      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-      if (backdrop) backdrop.hidden = !open;
-    }
-    document.addEventListener('click', function (e) {
-      if (e.target.closest('#menuBtn')) {
-        e.preventDefault();
-        setMenuState(!(drawer && drawer.classList.contains('is-open')));
-        return;
-      }
-      if (e.target.closest('#menuClose') || (backdrop && e.target === backdrop)) {
-        e.preventDefault();
-        setMenuState(false);
-      }
-    });
-  })();
   </script>
 <nav class="bottom-nav" aria-label="ناوبری پایین">
   <a href="index.html" class="nav-item">

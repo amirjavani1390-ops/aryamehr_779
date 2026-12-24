@@ -1232,26 +1232,55 @@ nav.bottom-nav {
   padding: 6px !important;
   transform: none !important;
 }
-/* نوار پایین شیشه‌ای و تار دقیقاً مثل صفحه اصلی در همه صفحات */
+/* ===== نوار پایین نهایی: ۵ ستونه، جمع‌وجور، شیشه‌ای ===== */
 html body nav.bottom-nav {
-  position: fixed !important;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 2px !important;
+  padding: 6px 4px !important;
   left: 12px !important;
   right: 12px !important;
   bottom: 10px !important;
   width: auto !important;
   border-radius: 20px !important;
-  background: rgba(255, 255, 255, 0.45) !important;
+  background: rgba(255,255,255,0.45) !important;
   -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
   backdrop-filter: blur(18px) saturate(160%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.6) !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.6) !important;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14) !important;
+  border: 1px solid rgba(255,255,255,0.6) !important;
+  box-shadow: 0 10px 30px rgba(15,23,42,0.14) !important;
   z-index: 9999 !important;
-  display: grid !important;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-  padding: 6px !important;
   transform: none !important;
 }
-html body nav.bottom-nav {
-  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+
+html body nav.bottom-nav .nav-item {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  font-size: 10px !important;
+  padding: 4px 2px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  color: #4b5563 !important;
+}
+
+html body nav.bottom-nav .nav-item span {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-size: 10px !important;
+}
+
+html body nav.bottom-nav .nav-item svg {
+  width: 20px !important;
+  height: 20px !important;
+  flex: 0 0 20px !important;
+}
+
+html body nav.bottom-nav .nav-item.active,
+html body nav.bottom-nav .nav-item.is-active {
+  color: #ff5100 !important;
+  background: rgba(255,81,0,0.12) !important;
+  border-radius: 14px !important;
 }
