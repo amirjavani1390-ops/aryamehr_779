@@ -1820,3 +1820,19 @@ nav.bottom-nav a.nav-item.is-active svg * {
   margin-right: auto !important;
   margin-left: 0 !important;
 }
+/* تنظیم دقیق عنوان وسط هدر */
+.top-bar .brand-title {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+.top-bar {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
