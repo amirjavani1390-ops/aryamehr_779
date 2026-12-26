@@ -27,7 +27,7 @@
 if (header) {
   header.innerHTML =
     '<button type="button" class="icon-btn" id="menuBtn" aria-label="منو">☰</button>' +
-    '<a href="index.html" class="brand-title">طراحی سایت آریامهر<span class="dot">•</span></a>' +
+    '<a href="index.html" class="brand-title" style="position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); white-space:nowrap; margin:0; padding:0; line-height:1; display:inline-flex; align-items:center;">طراحی سایت آریامهر<span class="dot">•</span></a>' +
     '<div class="header-controls">' +
       '<button type="button" id="themeBtn" class="icon-btn" aria-label="تغییر رنگ">🎨</button>' +
       '<button type="button" id="langBtn" class="icon-btn" aria-label="تغییر زبان">🌐</button>' +
