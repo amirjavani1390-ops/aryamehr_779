@@ -48,7 +48,7 @@
     }
 
     .brand-title .dot {
-      color: #ff5100;
+      color: var(--brand);
       margin-right: 2px;
     }
 
@@ -132,7 +132,7 @@
       width: 64px;
       height: 64px;
       border-radius: 18px;
-      background: #ff5100;
+      background: var(--brand);
       color: #ffffff;
       font-size: 34px;
       font-weight: 800;
@@ -169,7 +169,7 @@
       justify-content: center;
       min-height: 48px;
       border-radius: 14px;
-      background: #ff5100;
+      background: var(--brand);
       color: #ffffff;
       font-weight: 700;
       text-decoration: none;
@@ -206,7 +206,7 @@
       min-height: 46px;
       padding: 10px 12px;
       border-radius: 12px;
-      background: #ff5100 !important;
+      background: var(--brand) !important;
       color: #ffffff !important;
       font-weight: 700;
       font-size: 14px;
@@ -276,7 +276,7 @@
       gap: 4px;
       font-size: 12px;
       font-weight: 700;
-      color: #ff5100;
+      color: var(--brand);
       text-decoration: none;
       white-space: nowrap;
       padding: 5px 10px;
@@ -357,7 +357,7 @@
       gap: 6px;
       padding: 10px 20px;
       border-radius: 14px;
-      background: #ff5100;
+      background: var(--brand);
       color: #ffffff;
       font-weight: 800;
       font-size: 14px;
@@ -450,7 +450,7 @@
     .drawer-info-title {
       font-size: 13px;
       font-weight: 800;
-      color: #c2410c;
+      color: var(--brand);
       margin-bottom: 6px;
     }
 
@@ -534,7 +534,7 @@
 
     .drawer-links a::after {
       content: "‹";
-      color: #ff5100;
+      color: var(--brand);
       font-size: 18px;
       line-height: 1;
     }
@@ -557,7 +557,7 @@
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(255, 81, 0, 0.1);
-      color: #c2410c;
+      color: var(--brand);
       font-size: 12px;
       font-weight: 700;
       margin-bottom: 8px;
@@ -568,7 +568,7 @@
     .btn-orange.btn-full {
       display: flex; align-items: center; justify-content: center;
       width: 100%; min-height: 44px; border-radius: 12px;
-      background: #ff5100; color: #ffffff; font-weight: 700; font-size: 14px; text-decoration: none;
+      background: var(--brand); color: #ffffff; font-weight: 700; font-size: 14px; text-decoration: none;
     }
   </style>
 </head>
@@ -825,34 +825,6 @@
     </a>
   </nav>
 
-  <script>
-  (function () {
-    var drawer = document.getElementById('sideDrawer');
-    var backdrop = document.getElementById('menuBackdrop');
-
-    function setMenuState(open) {
-      if (!drawer) return;
-      drawer.classList.toggle('is-open', open);
-      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-      drawer.style.setProperty('display', open ? 'flex' : 'none', 'important');
-      if (backdrop) backdrop.hidden = !open;
-    }
-
-    document.addEventListener('click', function (e) {
-      if (e.target.closest('#menuBtn')) {
-        e.preventDefault();
-        setMenuState(!(drawer && drawer.classList.contains('is-open')));
-        return;
-      }
-      if (e.target.closest('#menuClose') || (backdrop && e.target === backdrop)) {
-        e.preventDefault();
-        setMenuState(false);
-      }
-    });
-
-    setMenuState(false);
-  })();
-  </script>
  <script>
 (function () {
   var slider = document.querySelector('.hero-slider');

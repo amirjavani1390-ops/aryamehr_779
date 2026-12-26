@@ -5,9 +5,10 @@
   --muted: #687082;
   --border: #e5e8f0;
   --brand-blue: #5865d6;
-  --orange-1: #ff7a18;
-  --orange-2: #ff5100;
-  --orange-shadow: rgba(255, 102, 0, 0.28);
+  --brand: #ff5100;
+  --orange-1: var(--brand);
+  --orange-2: var(--brand);
+  --orange-shadow: rgba(255, 81, 0, 0.28);
   --radius: 16px;
 }
 
@@ -400,7 +401,7 @@ h2[id] {
 .pkg-badge {
   display: inline-block;
   background: #fff1e6;
-  color: #c2410c;
+  color: var(--brand);
   font-size: 12px;
   font-weight: 700;
   padding: 3px 10px;
@@ -539,7 +540,7 @@ h2[id] {
 }
 
 .bottom-nav .nav-item.active {
-  color: #ff5100 !important;
+  color: var(--brand) !important;
 }
 
 /* فقط خودِ تگ svg؛ هرگز svg * نزن */
@@ -618,8 +619,8 @@ nav.bottom-nav .nav-item.active,
 nav.bottom-nav .nav-item.active svg,
 nav.bottom-nav .nav-item[aria-current="page"],
 nav.bottom-nav .nav-item[aria-current="page"] svg {
-  color: #ff5100 !important;
-  stroke: #ff5100 !important;
+  color: var(--brand) !important;
+  stroke: var(--brand) !important;
 }
 #contact-box .contact-grid,
 #contact-box .contact-actions {
@@ -642,7 +643,7 @@ nav.bottom-nav .nav-item[aria-current="page"] svg {
   min-height: 46px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: #ff5100 !important;
+  background: var(--brand) !important;
   color: #ffffff !important;
   font-weight: 700;
   font-size: 14px;
@@ -681,7 +682,7 @@ nav.bottom-nav .nav-item[aria-current="page"] svg {
   gap: 4px;
   font-size: 13px;
   font-weight: 700;
-  color: #ff5100;
+  color: var(--brand);
   text-decoration: none;
   white-space: nowrap;
   padding: 6px 10px;
@@ -750,7 +751,7 @@ nav.bottom-nav .nav-item[aria-current="page"] svg {
   gap: 6px;
   padding: 10px 20px;
   border-radius: 14px;
-  background: #ff5100;
+  background: var(--brand);
   color: #ffffff;
   font-weight: 800;
   font-size: 14px;
@@ -809,7 +810,7 @@ nav.bottom-nav .nav-item[aria-current="page"] svg {
   justify-content: center;
   padding: 10px 20px;
   border-radius: 14px;
-  background: #ff5100;
+  background: var(--brand);
   color: #ffffff;
   font-weight: 800;
   font-size: 14px;
@@ -842,7 +843,7 @@ nav.bottom-nav .nav-item[aria-current="page"] svg {
 }
 
 .slider-dots span.active {
-  background: #ff5100;
+  background: var(--brand);
   width: 20px;
   border-radius: 999px;
 }
@@ -1009,7 +1010,7 @@ aside.side-drawer.is-open {
 
 .drawer-links a::after {
   content: "‹" !important;
-  color: #ff5100 !important;
+  color: var(--brand) !important;
   font-size: 18px !important;
   line-height: 1 !important;
 }
@@ -1025,7 +1026,7 @@ aside.side-drawer.is-open {
 .drawer-info-title {
   font-size: 13px !important;
   font-weight: 800 !important;
-  color: #c2410c !important;
+  color: var(--brand) !important;
   margin-bottom: 6px !important;
 }
 
@@ -1047,7 +1048,7 @@ aside.side-drawer.is-open {
   gap: 4px !important;
   padding: 7px 12px !important;
   border-radius: 12px !important;
-  background: #ff5100 !important;
+  background: var(--brand) !important;
   color: #ffffff !important;
   font-size: 13px !important;
   font-weight: 800 !important;
@@ -1157,7 +1158,7 @@ body.page-inner main.container {
   padding: 8px 16px;
   border-radius: 999px;
   border: 0;
-  background: #ff5100; /* اگر آبی می‌خواهی: #2563eb */
+  background: var(--brand); /* اگر آبی می‌خواهی: #2563eb */
   color: #ffffff;
   font-family: inherit;
   font-size: 13px;
@@ -1194,7 +1195,7 @@ body.page-inner main.container {
   padding: 10px 18px !important;
   border-radius: 999px !important;
   border: 0 !important;
-  background: #ff5100 !important; /* یا #2563eb برای آبی */
+  background: var(--brand) !important; /* یا #2563eb برای آبی */
   color: #ffffff !important;
   font-family: inherit !important;
   font-size: 13px !important;
@@ -1280,7 +1281,542 @@ html body nav.bottom-nav .nav-item svg {
 
 html body nav.bottom-nav .nav-item.active,
 html body nav.bottom-nav .nav-item.is-active {
-  color: #ff5100 !important;
+  color: var(--brand) !important;
   background: rgba(255,81,0,0.12) !important;
   border-radius: 14px !important;
+}
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.header-controls .icon-btn {
+  font-size: 18px;
+  padding: 4px;
+}
+.btn-orange,
+.btn-call,
+.see-all-btn,
+.slide-btn,
+.brand-logo,
+.footer-cta {
+  background: var(--brand) !important;
+}
+/* منوی کوچک انتخاب رنگ */
+.color-palette {
+  position: fixed !important;
+  top: 64px !important;
+  left: 18px !important; /* کنار دکمه 🎨 در هدر */
+  z-index: 100000 !important;
+  display: none !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px !important;
+  padding: 10px !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18) !important;
+}
+
+.color-palette.is-open {
+  display: grid !important;
+}
+
+.color-palette button {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  border: 2px solid #fff !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
+  padding: 0 !important;
+}
+/* اتصال رنگ اسلایدرها و دکمه‌هایشان به --brand */
+.hero-slider .slide-1 {
+  background: linear-gradient(135deg, #141c2b 0%, #24324a 100%) !important;
+}
+.hero-slider .slide-2 {
+  background: linear-gradient(135deg, #1e3a8a 0%, var(--brand) 100%) !important;
+}
+.hero-slider .slide-3 {
+  background: linear-gradient(135deg, #141c2b 0%, var(--brand) 100%) !important;
+}
+.hero-slider .slide .slide-btn {
+  background: var(--brand) !important;
+  color: #fff !important;
+}
+/* ===== حذف کامل نارنجی‌های باقی‌مانده ===== */
+.see-all {
+  color: var(--brand) !important;
+  background: color-mix(in srgb, var(--brand) 10%, white) !important;
+}
+
+.see-all span {
+  color: var(--brand) !important;
+}
+
+.back-to-top {
+  background: var(--brand) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand) 40%, transparent) !important;
+}
+
+nav.bottom-nav .nav-item.active,
+nav.bottom-nav .nav-item.is-active,
+nav.bottom-nav .nav-item[aria-current="page"] {
+  color: var(--brand) !important;
+  background: color-mix(in srgb, var(--brand) 14%, white) !important;
+}
+
+nav.bottom-nav .nav-item.active svg,
+nav.bottom-nav .nav-item.is-active svg,
+nav.bottom-nav .nav-item[aria-current="page"] svg {
+  stroke: var(--brand) !important;
+}
+
+/* اگر رنگ نارنجی در پس‌زمینه دکمه‌های دیگر مانده */
+.btn-orange,
+.btn-call,
+.see-all-btn,
+.slide-btn,
+.footer-cta {
+  background: var(--brand) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand) 35%, transparent) !important;
+}
+/* ===== حذف کامل نارنجی از نوار پایین و دکمه صفحه اصلی ===== */
+nav.bottom-nav .nav-item,
+nav.bottom-nav .nav-item span,
+nav.bottom-nav .nav-item svg {
+  color: #4b5563 !important;
+  stroke: currentColor !important;
+}
+
+nav.bottom-nav .nav-item.active,
+nav.bottom-nav .nav-item.is-active,
+nav.bottom-nav .nav-item[aria-current="page"] {
+  background: color-mix(in srgb, var(--brand) 14%, white) !important;
+  color: var(--brand) !important;
+  border-radius: 14px !important;
+}
+
+nav.bottom-nav .nav-item.active span,
+nav.bottom-nav .nav-item.is-active span,
+nav.bottom-nav .nav-item[aria-current="page"] span {
+  color: var(--brand) !important;
+}
+
+nav.bottom-nav .nav-item.active svg,
+nav.bottom-nav .nav-item.is-active svg,
+nav.bottom-nav .nav-item[aria-current="page"] svg {
+  stroke: var(--brand) !important;
+  color: var(--brand) !important;
+}
+
+/* اگر پس‌زمینه کلی نوار پایین هنوز نارنجی/تیره است */
+nav.bottom-nav {
+  background: rgba(255, 255, 255, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+}
+
+/* دکمه صفحه اصلی در صورت داشتن استایل اختصاصی */
+nav.bottom-nav .nav-item[href="index.html"] {
+  background: transparent !important;
+}
+nav.bottom-nav .nav-item[href="index.html"].active,
+nav.bottom-nav .nav-item[href="index.html"].is-active {
+  background: color-mix(in srgb, var(--brand) 14%, white) !important;
+}
+/* ===== حذف کامل نارنجی از همه دکمه‌ها و عناصر ===== */
+.btn-orange,
+.btn-call,
+.btn-full,
+.see-all-btn,
+.slide-btn,
+.footer-cta,
+.brand-logo,
+.quick-call-card a,
+.pkg-card a.btn-orange,
+#contact-box a {
+  background: var(--brand) !important;
+  background-image: none !important;
+  color: #fff !important;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand) 35%, transparent) !important;
+}
+
+/* حذف گرادیان نارنجی از پکیج‌ها و کارت‌ها */
+.pkg-card,
+.business-card,
+.quick-call-card {
+  border-color: color-mix(in srgb, var(--brand) 20%, #e5e8f0) !important;
+}
+
+/* بج‌ها و متن‌های نارنجی */
+.pkg-badge,
+.see-all,
+.section-head h2,
+.section-head h3,
+.see-all span {
+  color: var(--brand) !important;
+}
+
+.pkg-badge {
+  background: color-mix(in srgb, var(--brand) 12%, white) !important;
+}
+
+.see-all {
+  background: color-mix(in srgb, var(--brand) 10%, white) !important;
+}
+
+/* اسلایدرها */
+.hero-slider .slide-2 {
+  background: linear-gradient(135deg, var(--brand) 0%, #1e3a8a 100%) !important;
+}
+.hero-slider .slide-3 {
+  background: linear-gradient(135deg, var(--brand) 0%, #0f766e 100%) !important;
+}
+/* حذف کامل هر پس‌زمینه نارنجی پشت نوار پایین */
+nav.bottom-nav {
+  background: rgba(255, 255, 255, 0.45) !important;
+  background-color: rgba(255, 255, 255, 0.45) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+}
+
+/* حذف نارنجی از پشت دکمه‌ها و آیتم‌های داخل نوار پایین */
+nav.bottom-nav .nav-item {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+nav.bottom-nav .nav-item.active,
+nav.bottom-nav .nav-item.is-active,
+nav.bottom-nav .nav-item[aria-current="page"] {
+  background: color-mix(in srgb, var(--brand) 14%, white) !important;
+  color: var(--brand) !important;
+  box-shadow: none !important;
+}
+/* ===== تبدیل کامل همه نارنجی‌ها به رنگ انتخابی --brand ===== */
+
+/* ۱. نوار پایین و آیتم‌ها */
+nav.bottom-nav {
+  background: rgba(255, 255, 255, 0.45) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+}
+
+nav.bottom-nav .nav-item {
+  background: transparent !important;
+  color: #4b5563 !important;
+}
+
+nav.bottom-nav .nav-item span,
+nav.bottom-nav .nav-item svg {
+  color: #4b5563 !important;
+  stroke: #4b5563 !important;
+}
+
+nav.bottom-nav .nav-item.active,
+nav.bottom-nav .nav-item.is-active,
+nav.bottom-nav .nav-item[aria-current="page"] {
+  background: color-mix(in srgb, var(--brand) 16%, white) !important;
+  color: var(--brand) !important;
+  border-radius: 14px !important;
+}
+
+nav.bottom-nav .nav-item.active span,
+nav.bottom-nav .nav-item.is-active span,
+nav.bottom-nav .nav-item[aria-current="page"] span {
+  color: var(--brand) !important;
+}
+
+nav.bottom-nav .nav-item.active svg,
+nav.bottom-nav .nav-item.is-active svg,
+nav.bottom-nav .nav-item[aria-current="page"] svg {
+  stroke: var(--brand) !important;
+}
+
+/* ۲. دکمه‌های اصلی و پکیج‌ها */
+.btn-orange,
+.btn-call,
+.btn-full,
+.see-all-btn,
+.slide-btn,
+.footer-cta,
+.brand-logo,
+.pkg-card a,
+.quick-call-card a,
+#contact-box a,
+#contact-box .contact-grid a.btn-orange {
+  background: var(--brand) !important;
+  background-image: none !important;
+  color: #fff !important;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand) 35%, transparent) !important;
+}
+
+/* ۳. دکمه‌های مشاهده و بج‌ها */
+.see-all,
+.see-all span,
+.pkg-badge,
+.section-head h2,
+.section-head h3 {
+  color: var(--brand) !important;
+}
+
+.see-all,
+.pkg-badge {
+  background: color-mix(in srgb, var(--brand) 12%, white) !important;
+}
+
+/* ۴. اسلایدرها */
+.hero-slider .slide-1 {
+  background: linear-gradient(135deg, #141c2b 0%, #24324a 100%) !important;
+}
+.hero-slider .slide-2 {
+  background: linear-gradient(135deg, var(--brand) 0%, #1e3a8a 100%) !important;
+}
+.hero-slider .slide-3 {
+  background: linear-gradient(135deg, var(--brand) 0%, #0f766e 100%) !important;
+}
+.hero-slider .slide .slide-btn {
+  background: var(--brand) !important;
+}
+
+/* ۵. دکمه بازگشت به بالا */
+.back-to-top {
+  background: var(--brand) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand) 40%, transparent) !important;
+}
+
+/* ۶. اسکرول‌بار و سایر عناصر نارنجی احتمالی */
+::selection {
+  background: var(--brand) !important;
+  color: #fff !important;
+}
+/* ===== پاکسازی کامل نوار پایین از نارنجی ===== */
+nav.bottom-nav {
+  background: rgba(255, 255, 255, 0.45) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14) !important;
+}
+
+/* همه آیتم‌ها: بدون پس‌زمینه نارنجی */
+nav.bottom-nav .nav-item {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #4b5563 !important;
+  border-radius: 14px !important;
+}
+
+nav.bottom-nav .nav-item span {
+  color: inherit !important;
+}
+
+nav.bottom-nav .nav-item svg,
+nav.bottom-nav .nav-item svg * {
+  stroke: currentColor !important;
+  color: inherit !important;
+}
+
+/* فقط آیتم فعال: رنگ انتخابی کاربر (--brand) */
+nav.bottom-nav .nav-item.active,
+nav.bottom-nav .nav-item.is-active,
+nav.bottom-nav .nav-item[aria-current="page"] {
+  background: color-mix(in srgb, var(--brand) 14%, white) !important;
+  color: var(--brand) !important;
+}
+
+nav.bottom-nav .nav-item.active span,
+nav.bottom-nav .nav-item.is-active span,
+nav.bottom-nav .nav-item[aria-current="page"] span {
+  color: var(--brand) !important;
+}
+
+nav.bottom-nav .nav-item.active svg,
+nav.bottom-nav .nav-item.is-active svg,
+nav.bottom-nav .nav-item[aria-current="page"] svg {
+  stroke: var(--brand) !important;
+}
+
+/* حذف حالت hover نارنجی */
+nav.bottom-nav .nav-item:hover {
+  background: rgba(15, 23, 42, 0.05) !important;
+  color: #111827 !important;
+}
+/* دکمه پکیج‌ها */
+nav.bottom-nav a.nav-item[href*="packages"] {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #4b5563 !important;
+}
+nav.bottom-nav a.nav-item[href*="packages"] svg,
+nav.bottom-nav a.nav-item[href*="packages"] svg * {
+  stroke: #4b5563 !important;
+}
+nav.bottom-nav a.nav-item[href*="packages"] span {
+  color: #4b5563 !important;
+}
+
+/* دکمه مراحل کار */
+nav.bottom-nav a.nav-item[href*="process"] {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #4b5563 !important;
+}
+nav.bottom-nav a.nav-item[href*="process"] svg,
+nav.bottom-nav a.nav-item[href*="process"] svg * {
+  stroke: #4b5563 !important;
+}
+nav.bottom-nav a.nav-item[href*="process"] span {
+  color: #4b5563 !important;
+}
+
+/* دکمه درباره ما */
+nav.bottom-nav a.nav-item[href*="about"] {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #4b5563 !important;
+}
+nav.bottom-nav a.nav-item[href*="about"] svg,
+nav.bottom-nav a.nav-item[href*="about"] svg * {
+  stroke: #4b5563 !important;
+}
+nav.bottom-nav a.nav-item[href*="about"] span {
+  color: #4b5563 !important;
+}
+
+/* دکمه تماس */
+nav.bottom-nav a.nav-item[href*="contact"] {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #4b5563 !important;
+}
+nav.bottom-nav a.nav-item[href*="contact"] svg,
+nav.bottom-nav a.nav-item[href*="contact"] svg * {
+  stroke: #4b5563 !important;
+}
+nav.bottom-nav a.nav-item[href*="contact"] span {
+  color: #4b5563 !important;
+}
+
+/* و دکمه صفحه اصلی هم مثل قبل */
+nav.bottom-nav a.nav-item[href*="index"] {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #4b5563 !important;
+}
+nav.bottom-nav a.nav-item[href*="index"] svg,
+nav.bottom-nav a.nav-item[href*="index"] svg * {
+  stroke: #4b5563 !important;
+}
+nav.bottom-nav a.nav-item[href*="index"] span {
+  color: #4b5563 !important;
+}
+nav.bottom-nav a.nav-item.active,
+nav.bottom-nav a.nav-item.is-active {
+  background: color-mix(in srgb, var(--brand) 14%, white) !important;
+  box-shadow: none !important;
+}
+nav.bottom-nav a.nav-item.active span,
+nav.bottom-nav a.nav-item.is-active span {
+  color: var(--brand) !important;
+}
+nav.bottom-nav a.nav-item.active svg,
+nav.bottom-nav a.nav-item.is-active svg,
+nav.bottom-nav a.nav-item.active svg *,
+nav.bottom-nav a.nav-item.is-active svg * {
+  stroke: var(--brand) !important;
+}
+/* ===== هدر سه‌بخشی ===== */
+.top-bar {
+  position: fixed !important;
+  top: 10px !important;
+  left: 12px !important;
+  right: 12px !important;
+  z-index: 9990 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 10px 14px !important;
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.55) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* گروه دکمه‌های راست (رنگ و زبان) */
+.header-controls {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.header-controls .icon-btn {
+  font-size: 18px !important;
+  padding: 4px !important;
+}
+
+/* عنوان وسط */
+.top-bar .brand-title {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  white-space: nowrap !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: #111827 !important;
+  text-decoration: none !important;
+}
+
+/* منو سمت چپ */
+.top-bar #menuBtn {
+  position: static !important;
+  margin-right: auto !important;
+}
+
+/* اگر سبد خرید ماند، مخفی شود */
+.top-bar a[aria-label="پکیج‌ها"] {
+  display: none !important;
+}
+/* منو سمت راست، کنترل‌ها سمت چپ، عنوان وسط */
+.top-bar {
+  direction: rtl !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+.top-bar #menuBtn {
+  order: 1 !important;
+  margin-right: 0 !important;
+  margin-left: auto !important;
+}
+.top-bar .brand-title {
+  order: 2 !important;
+  position: absolute !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+.top-bar .header-controls {
+  order: 3 !important;
+  margin-right: auto !important;
+  margin-left: 0 !important;
 }
